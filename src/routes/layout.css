@@ -1,2 +1,33 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
+
+html {
+	background-color: white;
+	color: #121212;
+	transition:
+		background-color 200ms,
+		color 200ms;
+}
+
+html.dark {
+	background-color: #141414;
+	color: #f0f0f0;
+}
+
+.navbar {
+	@apply m-4 rounded-xl bg-slate-200 px-3 py-2 text-black backdrop-blur-md;
+}
+
+.dark .navbar {
+	@apply bg-slate-800 text-white;
+}
+
+.news {
+	border-top: 1px solid #aaa;
+	border-bottom: 1px solid #ccc;
+	padding: 20px 40px;
+	/* margin: 20px 0; */
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
