@@ -4,20 +4,22 @@
 	import 'remixicon/fonts/remixicon.css';
 	import { fade } from 'svelte/transition';
 	import './layout.css';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
+	import Topbar from '$lib/components/Topbar.svelte';
 
 	let { children } = $props();
 </script>
 
 <svelte:head><link rel="icon" href={favicon} /></svelte:head>
 
-<div class="lg:flex">
-	<Navbar />
+<Navbar />
+<Topbar />
 
-	{#key $page.url.pathname}
-	<div in:fade={{ duration: 100 }}>
-		{@render children()}
-	</div>
+<div class="workspace">
+	{#key page.url.pathname}
+		<div in:fade={{ duration: 100 }}>
+			{@render children()}
+		</div>
 	{/key}
 </div>
 

@@ -49,6 +49,7 @@
 	},
 	"dependencies": {
 		"mode-watcher": "^1.1.0",
+		"pnpm": "^12.16.1",
 		"remixicon": "^4.9.1"
 	}
 }

@@ -5,8 +5,8 @@
 
 <div class="">
 	<div>
-		<h2>{m.newsTitle()}</h2>
-		<span>{m.schoolNews()}</span>
+		<!-- <h2>{m.about()}</h2> -->
+		<span>{m.loremIpsum()}</span>
 		<!-- <h2></h2> -->
 	</div>
 </div>

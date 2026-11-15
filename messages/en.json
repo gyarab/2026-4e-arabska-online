@@ -4,5 +4,7 @@
 	"newsTitle": "Prestigious Student",
 	"schoolNews": "School newspaper",
 	"news": "News",
-	"about": "About"
+	"about": "About",
+	"home": "Home",
+	"loremIpsum": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
 }

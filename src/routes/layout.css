@@ -10,22 +10,58 @@ html {
 }
 
 html.dark {
-	background-color: #141414;
+	background-color: #161616;
 	color: #f0f0f0;
 }
 
+.selected {
+	@apply rounded-lg bg-blue-500/30 text-gray-900 transition-colors;
+}
+.dark .selected {
+	@apply bg-blue-400/40 text-gray-100;
+}
+
+:root {
+	--m-nav: 1rem;
+}
+
 .navbar {
-	@apply m-4 rounded-xl bg-slate-200 px-3 py-2 text-black backdrop-blur-md;
+	@apply z-30 mx-4 max-w-40 rounded-xl bg-mist-100 px-3 py-2 text-black;
+	position: fixed;
+	inset-block: var(--m-nav);
 }
 
 .dark .navbar {
-	@apply bg-slate-800 text-white;
+	@apply bg-neutral-800 text-white;
+}
+
+.workspace {
+	margin-left: 160px;
+	padding: 20px;
+	/* flex-grow: 1; */
+}
+
+.topbar {
+	@apply z-30 m-4 rounded-xl bg-mist-100 text-black;
+	position: sticky;
+	top: 0;
+	margin-left: 160px;
+	height: 80px;
+	padding: 0 20px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 20px;
+}
+
+.dark .topbar {
+	@apply bg-neutral-800 text-white;
 }
 
 .news {
-	border-top: 1px solid #aaa;
-	border-bottom: 1px solid #ccc;
-	padding: 20px 40px;
+	/* border-top: 1px solid #aaa; */
+	/* border-bottom: 1px solid #ccc; */
+	/* padding: 20px; */
 	/* margin: 20px 0; */
 	display: flex;
 	justify-content: space-between;
