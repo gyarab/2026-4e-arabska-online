@@ -7,6 +7,9 @@
 	<div>
 		<!-- <h2>{m.about()}</h2> -->
 		<span>{m.loremIpsum()}</span>
+		<p>
+			This is a platform for school news & communication between students.
+		</p>
 		<!-- <h2></h2> -->
 	</div>
 </div>

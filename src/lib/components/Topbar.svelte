@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { m } from '$lib/paraglide/messages';
+	import { navbar } from '$lib/navbar.svelte';
+	import HoverEmoji from './HoverEmoji.svelte';
 
 	function showText() {
 		const url = page.url.pathname;
@@ -15,10 +17,21 @@
 	}
 </script>
 
-<header class="topbar">
-	<div class="">
-		<span class="font-mono text-lg">{showText()}</span>
+<header class="topbar {navbar.open ? 'navspace' : ''}">
+	<div class="flex w-full flex-row items-center">
+		<button
+			onclick={() => {
+				navbar.open = !navbar.open;
+			}}
+			class="group items-center p-2 mr-6 lg:hidden transition-all"
+			aria-label="Toggle navigation"
+		>
+			<HoverEmoji emoji="menu" />
+		</button>
 
-		<button> </button>
+		<span class="font-mono text-xl">{showText()}</span>
+
+		<div class="grow"></div>
+
 	</div>
 </header>
