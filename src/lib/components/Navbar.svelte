@@ -12,7 +12,7 @@
 	const links = [
 		{ path: '/', icon: 'home-9', label: m.home() },
 		{ path: '/news', icon: 'newspaper', label: m.news() },
-		{ path: '/about', icon: 'information', label: m.about() }
+		{ path: '/about', icon: 'information', label: m.about() },
 	] as const;
 
 	function isActive(path: (typeof links)[number]['path']) {
@@ -22,6 +22,7 @@
 	let currentLocale = $state(getLocale());
 
 	function changeLocale() {
+		navbar.open = false;
 		const current = locales.indexOf(currentLocale);
 		const nextLocale = locales[(current + 1) % locales.length];
 		setLocale(nextLocale);
@@ -43,14 +44,20 @@
 		}}
 		class="fixed inset-0 z-80 bg-black/40"
 		aria-label="Close navigation"
-	>
-	</button>
+	></button>
 {/if}
 
 <aside
 	class="navbar flex flex-col transition-transform duration-350 ease-out
 	{navbar.open ? '' : 'max-lg:-translate-x-80'}"
 >
+	<span
+		class="flex w-full justify-center py-4 font-serif text-3xl"
+		style="font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;"
+	>
+		GA
+	</span>
+
 	<nav class="flex flex-col gap-2">
 		{#each links as link (link.path)}
 			<a
@@ -63,7 +70,7 @@
 				aria-current={isActive(link.path) ? 'page' : undefined}
 			>
 				<HoverEmoji emoji={link.icon} size="text-lg" />
-				<span class="font-mono px-1">
+				<span class="px-1 font-mono">
 					{link.label}
 				</span>
 			</a>
@@ -72,23 +79,21 @@
 
 	<div class="grow"></div>
 
-	<button
-		onclick={() => {
-			const url = new URL(page.url);
-			window.location.href = url.toString();
-		}}
-		class="hidden"
-	>
-		<HoverEmoji emoji="global" />
-	</button>
-
 	<div class="flex flex-row justify-between">
-		<button onclick={changeLocale} class="group p-1.5 text-lg" aria-label="Change language">
+		<button
+			onclick={changeLocale}
+			class="group p-1.5 text-lg"
+			aria-label="Change language"
+		>
 			<HoverEmoji emoji="global" />
 			{currentLocale.toUpperCase()}
 		</button>
 
-		<button onclick={toggleMode} class="group px-3.5 text-lg" aria-label="Toggle dark mode">
+		<button
+			onclick={toggleMode}
+			class="group px-3.5 text-lg"
+			aria-label="Toggle dark mode"
+		>
 			<HoverEmoji emoji={mode.current === 'dark' ? 'moon' : 'sun'} />
 		</button>
 	</div>

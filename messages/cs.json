@@ -1,9 +1,11 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"hello_world": "Hello, {name} from cs!",
-	"newsTitle": "Prestižní student",
-	"schoolNews": "Školní noviny",
+	"news_title": "Prestižní student",
+	"school_news": "Školní noviny",
 	"news": "Novinky",
 	"about": "Info",
-	"home": "Domů"
+	"home": "Domů",
+	"share": "Sdílet",
+	"read_more": "Číst více"
 }

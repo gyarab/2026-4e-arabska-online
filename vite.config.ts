@@ -33,5 +33,8 @@ export default defineConfig({
 			outdir: './src/lib/paraglide',
 			emitTsDeclarations: true
 		})
-	]
+	],
+	server: {
+		allowedHosts: ['.share.zrok.io']
+	}
 });

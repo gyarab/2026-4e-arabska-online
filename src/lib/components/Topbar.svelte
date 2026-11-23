@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { m } from '$lib/paraglide/messages';
 	import { navbar } from '$lib/navbar.svelte';
+	import { m } from '$lib/paraglide/messages';
 	import HoverEmoji from './HoverEmoji.svelte';
 
 	function showText() {
 		const url = page.url.pathname;
 		switch (url) {
 			case '/news':
-				return m.newsTitle();
+				return m.news_title();
 			case '/about':
 				return m.about();
 			default:
@@ -23,7 +23,7 @@
 			onclick={() => {
 				navbar.open = !navbar.open;
 			}}
-			class="group items-center p-2 mr-6 lg:hidden transition-all"
+			class="group mr-6 items-center p-2 transition-all lg:hidden"
 			aria-label="Toggle navigation"
 		>
 			<HoverEmoji emoji="menu" />
@@ -32,6 +32,5 @@
 		<span class="font-mono text-xl">{showText()}</span>
 
 		<div class="grow"></div>
-
 	</div>
 </header>

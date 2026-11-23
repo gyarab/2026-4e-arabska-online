@@ -2,6 +2,9 @@
 	import { m } from '$lib/paraglide/messages';
 </script>
 
+<svelte:head>
+	<title>{m.about()}</title>
+</svelte:head>
 
 <div class="">
 	<div>
