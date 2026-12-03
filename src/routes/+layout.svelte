@@ -1,19 +1,17 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import favicon from '$lib/assets/favicon.png';
 	import Navbar from '$lib/components/Navbar.svelte';
+	import Topbar from '$lib/components/Topbar.svelte';
 	import 'remixicon/fonts/remixicon.css';
 	import { fade } from 'svelte/transition';
 	import './layout.css';
-	import { page } from '$app/state';
-	import Topbar from '$lib/components/Topbar.svelte';
-	import { m } from '$lib/paraglide/messages';
 
 	let { children } = $props();
 </script>
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
-	<title>{m.home()}</title>
 </svelte:head>
 
 <Navbar />

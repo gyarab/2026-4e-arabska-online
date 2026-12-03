@@ -5,19 +5,8 @@
 	import { m } from '$lib/paraglide/messages';
 	import { getLocale, locales, setLocale } from '$lib/paraglide/runtime';
 	import { ModeWatcher, mode, toggleMode } from 'mode-watcher';
-	import { onMount } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import HoverEmoji from './HoverEmoji.svelte';
-
-	const links = [
-		{ path: '/', icon: 'home-9', label: m.home() },
-		{ path: '/news', icon: 'newspaper', label: m.news() },
-		{ path: '/about', icon: 'information', label: m.about() },
-	] as const;
-
-	function isActive(path: (typeof links)[number]['path']) {
-		return page.url.pathname === path;
-	}
 
 	let currentLocale = $state(getLocale());
 
@@ -28,10 +17,15 @@
 		setLocale(nextLocale);
 		currentLocale = nextLocale;
 	}
+	const links = [
+		{ path: '/', icon: 'home-9', label: m.home() },
+		{ path: '/news', icon: 'newspaper', label: m.news() },
+		{ path: '/about', icon: 'information', label: m.about() },
+	] as const;
 
-	onMount(() => {
-		// navbar.open = false;
-	});
+	function isActive(path: (typeof links)[number]['path']) {
+		return page.url.pathname === path;
+	}
 </script>
 
 <ModeWatcher disableTransitions={false} />
@@ -78,11 +72,16 @@
 	</nav>
 
 	<div class="grow"></div>
+	<hr class="h-2 opacity-40" />
 
-	<div class="flex flex-row justify-between">
+	<div class="flex flex-row items-center justify-between text-lg">
+		<button onclick={toggleMode} class="group px-1" aria-label="Toggle dark mode">
+			<HoverEmoji emoji={mode.current === 'dark' ? 'moon' : 'sun'} />
+		</button>
+
 		<button
 			onclick={changeLocale}
-			class="group p-1.5 text-lg"
+			class="group flex flex-row gap-1 px-1"
 			aria-label="Change language"
 		>
 			<HoverEmoji emoji="global" />
@@ -90,11 +89,25 @@
 		</button>
 
 		<button
-			onclick={toggleMode}
-			class="group px-3.5 text-lg"
-			aria-label="Toggle dark mode"
+			onclick={() => {
+				alert('Logout clicked');
+			}}
+			class="group flex px-1 text-red-600 hover:text-red-500"
+			aria-label="Logout"
 		>
-			<HoverEmoji emoji={mode.current === 'dark' ? 'moon' : 'sun'} />
+			<HoverEmoji emoji="logout-circle" />
 		</button>
+	</div>
+
+	<div class="flex flex-row py-2">
+		<a
+			href="https://github.com/paraglidejs/paraglidejs"
+			target="_blank"
+			rel="noopener noreferrer"
+			class="group flex flex-row w-full items-center gap-2"
+		>
+			<span class="avatar blue">UT</span>
+			<p class="text-sm font-bold">User</p>
+		</a>
 	</div>
 </aside>

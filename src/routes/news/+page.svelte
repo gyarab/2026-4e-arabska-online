@@ -1,6 +1,9 @@
 <script lang="ts">
 	import NewsArticle from '$lib/components/NewsArticle.svelte';
 	import { m } from '$lib/paraglide/messages';
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
 </script>
 
 <svelte:head>

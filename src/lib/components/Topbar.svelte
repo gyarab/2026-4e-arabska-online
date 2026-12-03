@@ -1,20 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { navbar } from '$lib/navbar.svelte';
-	import { m } from '$lib/paraglide/messages';
 	import HoverEmoji from './HoverEmoji.svelte';
-
-	function showText() {
-		const url = page.url.pathname;
-		switch (url) {
-			case '/news':
-				return m.news_title();
-			case '/about':
-				return m.about();
-			default:
-				return 'Gymnazium Arabska';
-		}
-	}
 </script>
 
 <header class="topbar {navbar.open ? 'navspace' : ''}">
@@ -23,14 +10,17 @@
 			onclick={() => {
 				navbar.open = !navbar.open;
 			}}
-			class="group mr-6 items-center p-2 transition-all lg:hidden"
+			class="group mr-4 items-center transition-all xs:mr-6 xs:px-2 lg:hidden"
 			aria-label="Toggle navigation"
 		>
 			<HoverEmoji emoji="menu" />
 		</button>
 
-		<span class="font-mono text-xl">{showText()}</span>
+		<span class="font-mono text-xl xs:text-2xl">
+			{page.data.topbarTitle ?? 'Gymnazium Arabska'}
+		</span>
 
 		<div class="grow"></div>
 	</div>
+
 </header>
