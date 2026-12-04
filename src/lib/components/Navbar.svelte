@@ -6,7 +6,7 @@
 	import { getLocale, locales, setLocale } from '$lib/paraglide/runtime';
 	import { ModeWatcher, mode, toggleMode } from 'mode-watcher';
 	import { fade } from 'svelte/transition';
-	import HoverEmoji from './HoverEmoji.svelte';
+	import HoverIcon from './HoverIcon.svelte';
 
 	let currentLocale = $state(getLocale());
 
@@ -43,10 +43,10 @@
 
 <aside
 	class="navbar flex flex-col transition-transform duration-350 ease-out
-	{navbar.open ? '' : 'max-lg:-translate-x-80'}"
+	{navbar.open ? '' : 'max-md:-translate-x-80'}"
 >
 	<span
-		class="flex w-full justify-center py-4 font-serif text-3xl"
+		class="flex w-full justify-center py-4 font-serif text-4xl"
 		style="font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;"
 	>
 		GA
@@ -63,8 +63,8 @@
 				}}
 				aria-current={isActive(link.path) ? 'page' : undefined}
 			>
-				<HoverEmoji emoji={link.icon} size="text-lg" />
-				<span class="px-1 font-mono">
+				<HoverIcon emoji={link.icon} size="text-lg" />
+				<span class="px-1 font-mono text-lg">
 					{link.label}
 				</span>
 			</a>
@@ -76,16 +76,16 @@
 
 	<div class="flex flex-row items-center justify-between text-lg">
 		<button onclick={toggleMode} class="group px-1" aria-label="Toggle dark mode">
-			<HoverEmoji emoji={mode.current === 'dark' ? 'moon' : 'sun'} />
+			<HoverIcon emoji={mode.current === 'dark' ? 'moon' : 'sun'} />
 		</button>
 
 		<button
 			onclick={changeLocale}
-			class="group flex flex-row gap-1 px-1"
+			class="group flex flex-row gap-1 px-1 font-medium uppercase"
 			aria-label="Change language"
 		>
-			<HoverEmoji emoji="global" />
-			{currentLocale.toUpperCase()}
+			<HoverIcon emoji="global" />
+			{currentLocale}
 		</button>
 
 		<button
@@ -95,7 +95,7 @@
 			class="group flex px-1 text-red-600 hover:text-red-500"
 			aria-label="Logout"
 		>
-			<HoverEmoji emoji="logout-circle" />
+			<HoverIcon emoji="logout-circle" />
 		</button>
 	</div>
 
@@ -104,10 +104,10 @@
 			href="https://github.com/paraglidejs/paraglidejs"
 			target="_blank"
 			rel="noopener noreferrer"
-			class="group flex flex-row w-full items-center gap-2"
+			class="group flex w-full flex-row items-center gap-2 font-mono"
 		>
 			<span class="avatar blue">UT</span>
-			<p class="text-sm font-bold">User</p>
+			<p class="font-bold">User</p>
 		</a>
 	</div>
 </aside>

@@ -1,5 +1,4 @@
-import { fail } from '@sveltejs/kit';
-import type { RequestEvent } from './$types';
+import { fail, type RequestEvent } from '@sveltejs/kit';
 
 const cookieSetupAction = async (
 	event: RequestEvent,

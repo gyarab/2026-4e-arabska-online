@@ -17,6 +17,7 @@ const handleParaglide: Handle = ({ event, resolve }) =>
 					.replace('%paraglide.dir%', getTextDirection(locale))
 		});
 	});
+export const handle: Handle = sequence(handleParaglide);
 
 // const handleBetterAuth: Handle = async ({ event, resolve }) => {
 // 	const session = await auth.api.getSession({ headers: event.request.headers });

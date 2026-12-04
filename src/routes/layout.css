@@ -2,15 +2,15 @@
 @plugin '@tailwindcss/typography';
 
 @theme {
-	--breakpoint-xs: 480px;
-	--text-2xs: 0.625rem;
+	--breakpoint-xs: 30rem; /* 480px */
+	--breakpoint-md: 50rem; /* 800px */
 
 	--surface: light-dark(#fafafa, #161616);
 	--color: light-dark(#111, #eee);
-	--accent-surface: light-dark(#ccddff,#334466);
+	--accent-surface: light-dark(#ccddff, #334466);
 	--accent-color: light-dark(#2457e5, #9abbff);
 
-	--navbar-width: 10rem;
+	--navbar-width: 12rem;
 	--navbar-width-2: calc(var(--navbar-width) + 1rem);
 	--navbar-width-3: calc(var(--navbar-width) + 2rem);
 }
@@ -44,21 +44,19 @@ html {
 }
 
 .workspace {
-	@apply px-6 lg:ml-(--navbar-width-2);
+	@apply px-6 md:ml-(--navbar-width-2);
 	/* padding: 20px; */
 	/* flex-grow: 1; */
 }
 
 .navspace {
-	@apply lg:ml-(--navbar-width-3);
+	@apply md:ml-(--navbar-width-3);
 }
 
 .topbar {
-	@apply sticky z-30 m-4 rounded-xl bg-slate-200 transition-all lg:ml-(--navbar-width-3);
+	@apply sticky z-30 m-4 flex h-18 rounded-xl bg-slate-200 transition-all md:ml-(--navbar-width-3);
 	top: 0;
-	height: 80px;
 	padding: 0 20px;
-	display: flex;
 	justify-content: space-between;
 	align-items: center;
 }
@@ -82,10 +80,10 @@ html {
 }
 
 .btn-secondary {
-	@apply bg-gray-300 px-4 py-1 text-black hover:bg-gray-200;
+	@apply bg-gray-300 px-4 py-1 hover:bg-gray-200;
 }
 .dark .btn-secondary {
-	@apply bg-gray-600/80 text-white hover:bg-gray-600;
+	@apply bg-gray-600/80 hover:bg-gray-600;
 }
 
 .avatar {
@@ -93,4 +91,10 @@ html {
 }
 .blue {
 	@apply bg-(--accent-surface) text-(--accent-color);
+}
+
+.brand-mark {
+	@apply flex text-2xl font-bold items-center justify-center;
+	color: whitesmoke;
+	background: linear-gradient(45deg, #3366dd, #99aadd);
 }

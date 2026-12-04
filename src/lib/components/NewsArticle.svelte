@@ -1,29 +1,26 @@
 <script lang="ts">
 	import { m } from '$lib/paraglide/messages';
-	import HoverEmoji from './HoverEmoji.svelte';
+	import HoverIcon from './HoverIcon.svelte';
 </script>
 
 <div class="flex w-full flex-col gap-4 rounded-xl border border-gray-400 p-4">
-
 	<h2 class="text-2xl font-bold">{m.news_title()}</h2>
 	<p>{m.loremIpsum()}</p>
 
 	<div class="flex flex-row gap-2">
-
 		<button class="btn-primary rounded transition-colors">
 			{m.read_more()}
 		</button>
 		<button class="btn-secondary rounded transition-colors">
 			{m.share()}
-			<HoverEmoji emoji="share-2" size="text-lg" />
+			<HoverIcon emoji="share-2" size="text-lg" />
 		</button>
 
 		{#if true}
 			<div class="grow"></div>
 			<button class="btn group px-2 text-red-500">
-				<HoverEmoji emoji="delete-bin" />
+				<HoverIcon emoji="delete-bin" />
 			</button>
 		{/if}
-
 	</div>
 </div>

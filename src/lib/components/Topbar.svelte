@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { navbar } from '$lib/navbar.svelte';
-	import HoverEmoji from './HoverEmoji.svelte';
+	import HoverIcon from './HoverIcon.svelte';
 </script>
 
 <header class="topbar {navbar.open ? 'navspace' : ''}">
@@ -10,10 +10,10 @@
 			onclick={() => {
 				navbar.open = !navbar.open;
 			}}
-			class="group mr-4 items-center transition-all xs:mr-6 xs:px-2 lg:hidden"
+			class="group mr-4 cursor-pointer transition-all xs:mr-6 xs:px-2 md:hidden"
 			aria-label="Toggle navigation"
 		>
-			<HoverEmoji emoji="menu" />
+			<HoverIcon emoji="menu" />
 		</button>
 
 		<span class="font-mono text-xl xs:text-2xl">
@@ -22,5 +22,4 @@
 
 		<div class="grow"></div>
 	</div>
-
 </header>

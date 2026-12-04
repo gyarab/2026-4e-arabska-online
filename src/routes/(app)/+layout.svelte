@@ -5,7 +5,7 @@
 	import Topbar from '$lib/components/Topbar.svelte';
 	import 'remixicon/fonts/remixicon.css';
 	import { fade } from 'svelte/transition';
-	import './layout.css';
+	import '/src/routes/layout.css';
 
 	let { children } = $props();
 </script>
@@ -19,7 +19,7 @@
 
 <div class="workspace">
 	{#key page.url.pathname}
-		<div in:fade={{ duration: 100 }}>
+		<div in:fade={{ duration: 150 }}>
 			{@render children()}
 		</div>
 	{/key}
