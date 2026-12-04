@@ -3,6 +3,7 @@
 	import favicon from '$lib/assets/favicon.png';
 	import Navbar from '$lib/components/Navbar.svelte';
 	import Topbar from '$lib/components/Topbar.svelte';
+	import { ModeWatcher } from 'mode-watcher';
 	import 'remixicon/fonts/remixicon.css';
 	import { fade } from 'svelte/transition';
 	import '/src/routes/layout.css';
@@ -16,6 +17,7 @@
 
 <Navbar />
 <Topbar />
+<ModeWatcher disableTransitions={false} />
 
 <div class="workspace">
 	{#key page.url.pathname}

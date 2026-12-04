@@ -45,7 +45,6 @@ html {
 
 .workspace {
 	@apply px-6 md:ml-(--navbar-width-2);
-	/* padding: 20px; */
 	/* flex-grow: 1; */
 }
 
@@ -65,25 +64,23 @@ html {
 }
 
 .news {
-	@apply my-2;
+	@apply my-2 flex justify-between;
 	/* border-top: 1px solid #aaa; */
 	/* border-bottom: 1px solid #ccc; */
-	display: flex;
-	justify-content: space-between;
 }
 
 .btn-primary {
 	@apply bg-blue-500 px-4 py-1 text-white hover:bg-blue-400;
 }
 .dark .btn-primary {
-	@apply bg-blue-800 hover:bg-blue-700;
+	@apply bg-blue-600/90 hover:bg-blue-600;
 }
 
 .btn-secondary {
 	@apply bg-gray-300 px-4 py-1 hover:bg-gray-200;
 }
 .dark .btn-secondary {
-	@apply bg-gray-600/80 hover:bg-gray-600;
+	@apply bg-gray-600/90 hover:bg-gray-600;
 }
 
 .avatar {
@@ -94,7 +91,7 @@ html {
 }
 
 .brand-mark {
-	@apply flex text-2xl font-bold items-center justify-center;
+	@apply flex font-medium items-center justify-center;
 	color: whitesmoke;
-	background: linear-gradient(45deg, #3366dd, #99aadd);
+	background: linear-gradient(45deg, #3366dd, #7799ee);
 }

@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { ModeWatcher } from 'mode-watcher';
-	import '/src/routes/layout.css';
 	import 'remixicon/fonts/remixicon.css';
+	import '/src/routes/layout.css';
+	import { ModeWatcher } from 'mode-watcher';
 
 	let { children } = $props();
 </script>
 
-<ModeWatcher />
+<ModeWatcher disableTransitions={false} />
 {@render children()}

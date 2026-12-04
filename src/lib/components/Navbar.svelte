@@ -4,7 +4,7 @@
 	import { navbar } from '$lib/navbar.svelte';
 	import { m } from '$lib/paraglide/messages';
 	import { getLocale, locales, setLocale } from '$lib/paraglide/runtime';
-	import { ModeWatcher, mode, toggleMode } from 'mode-watcher';
+	import { mode, toggleMode } from 'mode-watcher';
 	import { fade } from 'svelte/transition';
 	import HoverIcon from './HoverIcon.svelte';
 
@@ -27,8 +27,6 @@
 		return page.url.pathname === path;
 	}
 </script>
-
-<ModeWatcher disableTransitions={false} />
 
 {#if navbar.open}
 	<button

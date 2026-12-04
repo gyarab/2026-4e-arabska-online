@@ -12,17 +12,44 @@
 </svelte:head>
 
 <div
-	class="relative grid min-h-dvh grid-cols-2 items-center gap-[8%] px-[6%] py-20 lg:px-[10%]"
+	class="flex min-h-dvh flex-col place-items-center gap-20 px-[6%] py-20 sm:flex-row lg:px-[10%]"
 >
-	<div class="w-full max-w-100 md:max-w-120">
+	<div class="flex w-full flex-col items-center sm:max-w-1/3">
 		<span
-			class="brand-mark size-16 rounded-2xl"
+			class="brand-mark size-24 rounded-2xl text-4xl"
 			style="font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;"
 		>
 			GA
 		</span>
-		<button onclick={toggleMode} class="group px-1 size-16" aria-label="Toggle dark mode">
+		<button
+			onclick={toggleMode}
+			class="group size-16 px-1 max-sm:hidden"
+			aria-label="Toggle dark mode"
+		>
 			<HoverIcon emoji={mode.current === 'dark' ? 'moon' : 'sun'} />
 		</button>
 	</div>
+
+	<section
+		class="card flex w-full flex-col gap-4 rounded-xl border border-slate-500 p-6 shadow-lg max-xs:px-4 sm:max-w-2/3"
+	>
+		<h1 class="text-center text-2xl font-medium">{m.welcome_to()} Arabská</h1>
+		<h4 class="text-center opacity-80">Login to your account</h4>
+		<!--
+		{#if data?.error}
+			<p class="mb-4 text-center text-red-500">{data.error}</p>
+		{/if}
+		-->
+		{#if true}
+			<form method="POST" action="?/google">
+				<button
+					type="submit"
+					class="btn-primary group flex w-full justify-center gap-2 rounded-md text-lg font-semibold"
+				>
+					<HoverIcon emoji="google" size="text-lg" />
+					{m.login()}
+				</button>
+			</form>
+		{/if}
+	</section>
 </div>
