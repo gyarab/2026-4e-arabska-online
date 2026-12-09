@@ -10,5 +10,8 @@
 	"share": "Share",
 	"read_more": "Read more",
 	"login": "Login",
-	"welcome_to": "Welcome to"
+	"welcome_to": "Welcome to",
+	"sign_in_with_google": "Sign in with Google",
+	"loginCouldNotStart": "Could not start sign-in. Please try again later.",
+	"loginNotConfigured": "Sign-in not configured."
 }
