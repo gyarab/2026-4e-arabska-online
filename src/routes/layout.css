@@ -29,6 +29,9 @@ html {
 .dark .selected {
 	@apply bg-blue-400/40 text-gray-100;
 }
+.center-all {
+	@apply flex items-center justify-center;
+}
 
 :root {
 	--m-nav: 1rem;
@@ -70,10 +73,10 @@ html {
 }
 
 .btn-primary {
-	@apply bg-blue-500 px-4 py-1 text-white hover:bg-blue-400;
+	@apply bg-blue-500 px-4 py-1 text-white transition-colors hover:bg-blue-600/90;
 }
 .dark .btn-primary {
-	@apply bg-blue-600/90 hover:bg-blue-600;
+	@apply bg-blue-600 hover:bg-blue-600/90;
 }
 
 .btn-secondary {
@@ -91,7 +94,7 @@ html {
 }
 
 .brand-mark {
-	@apply flex font-medium items-center justify-center;
+	@apply flex items-center justify-center font-medium;
 	color: whitesmoke;
-	background: linear-gradient(45deg, #3366dd, #7799ee);
+	background: linear-gradient(45deg, #3355dd, #7799ee);
 }

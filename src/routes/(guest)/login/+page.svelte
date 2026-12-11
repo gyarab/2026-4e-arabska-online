@@ -33,14 +33,14 @@
 	<section
 		class="card flex w-full flex-col gap-4 rounded-xl border border-slate-500 p-6 shadow-lg max-xs:px-4 sm:max-w-2/3"
 	>
-		<h1 class="text-center text-2xl font-medium tracking-tight">{m.welcome_to()} Arabská</h1>
-		<h4 class="text-center opacity-75 leading-relaxed">Login to your account</h4>
-		<!--
-		{#if data?.error}
-			<p class="mb-4 text-center text-red-500">{data.error}</p>
-		{/if}
-		-->
-		{#if true}
+		<h1 class="text-center text-2xl font-medium tracking-tight">
+			{m.welcome_to()} Arabská
+		</h1>
+		<h4 class="text-center leading-relaxed opacity-75">
+			{m.login_intro()}
+		</h4>
+
+		{#if data.googleConfigured}
 			<form method="POST" action="?/google">
 				<button
 					type="submit"
@@ -50,6 +50,8 @@
 					{m.sign_in_with_google()}
 				</button>
 			</form>
+		{:else}
+			<p class="mb-4 text-center text-red-500">{m.loginNotConfigured()}</p>
 		{/if}
 	</section>
 </div>

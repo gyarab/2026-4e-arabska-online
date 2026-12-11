@@ -86,15 +86,11 @@
 			{currentLocale}
 		</button>
 
-		<button
-			onclick={() => {
-				alert('Logout clicked');
-			}}
-			class="group flex px-1 text-red-600 hover:text-red-500"
-			aria-label="Logout"
-		>
-			<HoverIcon emoji="logout-circle" />
-		</button>
+		<form method="POST" action="/logout">
+			<button class="group flex px-1 text-red-600 hover:text-red-500" aria-label={m.log_out()}>
+				<HoverIcon emoji="logout-circle" />
+			</button>
+		</form>
 	</div>
 
 	<div class="flex flex-row py-2">
