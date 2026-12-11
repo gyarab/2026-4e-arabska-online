@@ -5,6 +5,8 @@
 	--breakpoint-xs: 30rem; /* 480px */
 	--breakpoint-md: 50rem; /* 800px */
 
+	--font-display: 'Manrope', system-ui, sans-serif;
+
 	--surface: light-dark(#fafafa, #161616);
 	--color: light-dark(#111, #eee);
 	--accent-surface: light-dark(#ccddff, #334466);

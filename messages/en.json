@@ -13,5 +13,7 @@
 	"welcome_to": "Welcome to",
 	"sign_in_with_google": "Sign in with Google",
 	"loginCouldNotStart": "Could not start sign-in. Please try again later.",
-	"loginNotConfigured": "Sign-in not configured."
+	"loginNotConfigured": "Sign-in not configured.",
+	"log_out": "Log out",
+	"login_intro": "Sign in with your school account and join the community!"
 }
