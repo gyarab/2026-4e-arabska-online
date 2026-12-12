@@ -6,7 +6,6 @@
 	"news": "News",
 	"about": "About",
 	"home": "Home",
-	"loremIpsum": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
 	"share": "Share",
 	"read_more": "Read more",
 	"login": "Login",
@@ -18,5 +17,6 @@
 	"login_intro": "Sign in with your school account and join the community!",
 	"profile": "Profile",
 	"news_call": "Check out the latest news!",
-	"profile_call": "See and edit your profile!"
+	"profile_call": "See and edit your profile!",
+	"not_assigned": "Not assigned"
 }

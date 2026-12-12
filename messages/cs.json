@@ -15,5 +15,8 @@
 	"loginNotConfigured": "Přihlášení není nakonfigurováno.",
 	"log_out": "Odhlásit se",
 	"login_intro": "Přihlaste se pomocí svého školního účtu a připojte se ke komunitě!",
-	"profile": "Profil"
+	"profile": "Profil",
+	"news_call": "Podívejte se na nejnovější zprávy!",
+	"profile_call": "Prohlédněte si a upravte svůj profil!",
+	"not_assigned": "Nepřiřazeno"
 }
