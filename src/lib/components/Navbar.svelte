@@ -1,10 +1,9 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { getInitials } from '$lib/helpers';
+	import { changeLocale, currentLocale, getInitials } from '$lib/helpers';
 	import { navbar } from '$lib/navbar.svelte';
 	import { m } from '$lib/paraglide/messages';
-	import { getLocale, locales, setLocale } from '$lib/paraglide/runtime';
 	import { type User } from 'better-auth';
 	import { mode, toggleMode } from 'mode-watcher';
 	import { tick } from 'svelte';
@@ -12,15 +11,6 @@
 	import HoverIcon from './HoverIcon.svelte';
 
 	let { user }: { user: User } = $props();
-	let currentLocale = $state(getLocale());
-
-	function changeLocale() {
-		navbar.open = false;
-		const current = locales.indexOf(currentLocale);
-		const nextLocale = locales[(current + 1) % locales.length];
-		setLocale(nextLocale);
-		currentLocale = nextLocale;
-	}
 
 	function toggleTheme() {
 		if (!document.startViewTransition) {
@@ -57,7 +47,7 @@
 {/if}
 
 <aside
-	class="navbar flex flex-col overflow-y-auto transition-transform duration-350 ease-out
+	class="navbar overflow-y-auto transition-transform duration-350 ease-out
 	{navbar.open ? '' : 'max-md:-translate-x-80'}"
 >
 	<span

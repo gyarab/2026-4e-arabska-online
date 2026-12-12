@@ -38,6 +38,7 @@ export async function getAuth() {
 	const baseURL = getAuthOrigin(getRequestEvent().url) ?? settings.baseURL;
 	const cachedAuth = authByOrigin.get(baseURL);
 	if (cachedAuth) return cachedAuth;
+	console.debug('no cachedAuth')
 
 	const pending = Promise.allSettled(authByOrigin.values()).then(() => {
 		return createAuth(db, {

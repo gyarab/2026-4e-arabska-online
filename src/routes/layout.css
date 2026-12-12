@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
 	--breakpoint-xs: 30rem; /* 480px */
 	--breakpoint-md: 50rem; /* 800px */
@@ -18,11 +20,8 @@
 }
 
 html {
-	background-color: var(--surface);
+	@apply bg-(--surface) transition-colors duration-300;
 	color: var(--color);
-	transition:
-		background-color 200ms,
-		color 200ms;
 }
 
 .selected {
@@ -31,8 +30,23 @@ html {
 .dark .selected {
 	@apply bg-blue-400/40 text-gray-100;
 }
+
+.border-arab {
+	@apply border border-blue-600/40
+}
+
 .all-center {
 	@apply flex items-center justify-center;
+}
+
+@utility bg-1 {
+	@apply bg-neutral-50/90 dark:bg-neutral-800/90;
+}
+@utility bg-2 {
+	@apply bg-slate-200/90 dark:bg-neutral-800/90 backdrop-blur-sm border border-gray-400/10;
+}
+.bg-main {
+	@apply bg-neutral-50/80 text-black dark:bg-neutral-800/80 dark:text-white;
 }
 
 :root {
@@ -41,32 +55,25 @@ html {
 }
 
 .navbar {
-	@apply z-80 mx-4 w-(--navbar-width-3) max-w-full rounded-xl bg-slate-200 px-3 py-2 md:w-(--navbar-width);
+	@apply z-80 mx-4 flex w-(--navbar-width-3) max-w-full flex-col rounded-xl bg-2 px-3 py-2 md:w-(--navbar-width);
 	position: fixed;
 	inset-block: var(--m-nav);
-}
-.dark .navbar {
-	@apply bg-neutral-800;
 }
 
 .workspace {
 	@apply md:ml-(--navbar-width-2);
 	padding-inline: 1rem;
 }
-
 .navspace {
 	@apply md:ml-(--navbar-width-3);
 }
 
 .topbar {
-	@apply sticky z-30 m-4 flex h-18 rounded-xl bg-slate-200 transition-all md:ml-(--navbar-width-3);
+	@apply sticky z-30 m-4 flex h-18 rounded-xl bg-2 transition-all md:ml-(--navbar-width-3);
 	top: 0;
 	padding: 0 20px;
 	justify-content: space-between;
 	align-items: center;
-}
-.dark .topbar {
-	@apply bg-neutral-800;
 }
 
 .news {
@@ -74,12 +81,8 @@ html {
 	/* border-top: 1px solid #aaa; */
 	/* border-bottom: 1px solid #ccc; */
 }
-
-.bg-main {
-	@apply bg-neutral-50/80 text-black;
-}
-.dark .bg-main {
-	@apply bg-neutral-800/80 text-white;
+.profile-card {
+	@apply rounded-2xl border border-stone-400/40 bg-1 shadow-lg;
 }
 
 .btn-primary {

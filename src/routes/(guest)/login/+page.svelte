@@ -1,9 +1,10 @@
 <script lang="ts">
 	import HoverIcon from '$lib/components/HoverIcon.svelte';
+	import { changeLocale, currentLocale } from '$lib/helpers';
 	import { m } from '$lib/paraglide/messages';
 	import { mode, toggleMode } from 'mode-watcher';
-	import type { PageProps } from './$types';
 	import { fade } from 'svelte/transition';
+	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 </script>
@@ -13,34 +14,30 @@
 </svelte:head>
 
 <div
-	class="flex min-h-dvh flex-col place-items-center gap-20 px-[6%] py-20 sm:flex-row lg:px-[10%]"
+	class="flex min-h-dvh flex-col place-items-center gap-12 px-[6%] py-20 sm:flex-col lg:px-[10%]"
 >
 	<div
-		class="flex w-full flex-col items-center sm:max-w-1/3"
+		class="flex w-full flex-col items-center gap-4 md:max-w-2/3"
 		transition:fade={{ duration: 300 }}
 	>
 		<span
-			class="brand-mark size-24 rounded-2xl text-4xl"
+			class="brand-mark size-24 rounded-3xl text-4xl"
 			style="font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;"
 		>
 			GA
 		</span>
-		<button
-			onclick={toggleMode}
-			class="group size-16 px-1 max-sm:hidden"
-			aria-label="Toggle dark mode"
-		>
-			<HoverIcon emoji={mode.current === 'dark' ? 'moon' : 'sun'} />
-		</button>
+		<h3 class="font-mono text-xl tracking-[0.2em] uppercase md:text-2xl">
+			Gymnázium Arabská
+		</h3>
 	</div>
 
 	<section
-		class="card flex w-full flex-col gap-4 rounded-xl border border-slate-500 p-6 shadow-lg max-xs:px-4 sm:max-w-2/3"
+		class="card flex w-full flex-col gap-4 rounded-3xl border border-slate-500 p-6 shadow-lg max-xs:px-4 md:max-w-2/3 lg:p-8"
 	>
-		<h1 class="text-center text-2xl font-medium tracking-tight">
-			{m.welcome_to()} Arabská
+		<h1 class="text-center text-2xl font-medium tracking-tight lg:text-3xl">
+			{m.welcome_to()} Arabská Online
 		</h1>
-		<h4 class="text-center leading-relaxed opacity-75">
+		<h4 class="mb-2 text-center tracking-wider opacity-75">
 			{m.login_intro()}
 		</h4>
 
@@ -48,7 +45,7 @@
 			<form method="POST" action="?/google">
 				<button
 					type="submit"
-					class="btn-primary h-10 w-full cursor-pointer gap-2 rounded-md text-lg"
+					class="btn-primary h-10 w-full cursor-pointer gap-2 rounded-lg font-mono text-lg tracking-tighter"
 				>
 					<HoverIcon emoji="google" size="text-lg" />
 					{m.sign_in_with_google()}
@@ -58,4 +55,22 @@
 			<p class="mb-4 text-center text-red-500">{m.loginNotConfigured()}</p>
 		{/if}
 	</section>
+
+	<button
+		onclick={toggleMode}
+		class="group border-arab fixed right-5 bottom-4 size-12 cursor-pointer rounded-xl bg-2 px-1"
+		aria-label="Toggle dark mode"
+	>
+		<HoverIcon emoji={mode.current === 'dark' ? 'moon' : 'sun'} />
+	</button>
+
+	<button
+		onclick={changeLocale}
+		class="group border-arab fixed bottom-4 left-5 cursor-pointer rounded-xl
+			bg-2 px-1.5 py-2.5 text-lg font-medium uppercase"
+		aria-label="Change language"
+	>
+		<HoverIcon emoji="global" />
+		{currentLocale}
+	</button>
 </div>

@@ -23,11 +23,11 @@
 	-->
 
 	<section
-		class="bg-main flex flex-row gap-4 rounded-2xl border border-stone-400/40 p-4 shadow-xl sm:p-6"
+		class="bg-main profile-card flex flex-col p-4 xs:flex-row xs:gap-4 sm:p-6"
 		in:fade={{ duration: 400, delay: 100 }}
 	>
 		<div
-			class="all-center size-14 rounded-full border-4 border-white bg-blue-100/95 text-2xl font-semibold text-blue-700"
+			class="all-center size-14 rounded-full border-4 border-white bg-blue-100/95 text-2xl font-semibold text-blue-700 max-xs:ms-auto"
 		>
 			{#if user.image}
 				<img src={user.image} alt={user.name} />
@@ -35,7 +35,7 @@
 				{getInitials(user.name)}
 			{/if}
 		</div>
-		<div class="tracking-wide">
+		<div class="tracking-wide xs:tracking-wider">
 			<h3 class="group cursor-pointer text-lg">
 				<HoverIcon emoji="account-box" />
 				{user.name}
@@ -48,20 +48,20 @@
 	</section>
 
 	<section
-		class="bg-main flex flex-col gap-4 rounded-2xl border border-stone-400/40 p-4 shadow-xl sm:px-6"
+		class="bg-main profile-card flex flex-col gap-4 p-4 sm:px-6"
 		in:fade={{ duration: 400, delay: 500 }}
 	>
 		<header class="">
-			<HoverIcon emoji="gradution-cap"/>
+			<HoverIcon emoji="gradution-cap" />
 			<h2 class="text-xl font-semibold">School information</h2>
 		</header>
 
-		<hr class="opacity-60"/>
+		<hr class="opacity-60" />
 
-		<div class="tracking-wide">
+		<div class="tracking-wider">
 			<h3 class="group">
 				<HoverIcon emoji="group" />
-				Not assigned
+				{m.not_assigned()}
 			</h3>
 			<p class="group opacity-80">
 				<HoverIcon emoji="map-pin-time" />
@@ -70,10 +70,11 @@
 		</div>
 	</section>
 
-	<section class="absolute right-4 bottom-4">
+	<section class="fixed right-4 bottom-4">
 		<form method="POST" action="/logout">
 			<button
-				class="group flex items-center gap-2 rounded-md border px-3 py-1 text-red-600 hover:text-red-500"
+				class="group flex items-center gap-2 rounded-lg border
+					bg-1 px-3 py-1 text-red-600 backdrop-blur-xs hover:text-red-500"
 				aria-label={m.log_out()}
 			>
 				Log out

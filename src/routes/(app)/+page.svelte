@@ -22,20 +22,23 @@
 		Hi {data.user.name.split(' ', 1)}!
 	</div>
 
-	<section
-		class="bg-main rounded-2xl border border-stone-400/20 p-4 shadow-xl sm:p-6"
-		in:fade={{ duration: 400, delay: 100 }}
-	>
-		<div class="flex flex-col gap-2">
-			{#each links as link (link.label)}
-				<div class="flex flex-row gap-8">
-					{link.call}
-					<a href={resolve(link.path)} aria-label={link.label}>
-						<HoverIcon emoji={link.icon} />
-						{link.label}
-					</a>
-				</div>
-			{/each}
-		</div>
-	</section>
+	{#each links as link (link.label)}
+		<section
+			class="bg-main mb-4 rounded-2xl border border-stone-400/20 p-4 shadow-xl sm:p-6"
+			in:fade={{ duration: 400, delay: 100 }}
+		>
+			<div class="flex flex-col justify-between gap-2 tracking-wide xs:flex-row">
+				{link.call}
+				<a
+					href={resolve(link.path)}
+					aria-label={link.label}
+					class="group flex items-center justify-end gap-3 px-2"
+				>
+					<HoverIcon emoji={link.icon} />
+					{link.label}
+					<HoverIcon emoji="arrow-right-long" />
+				</a>
+			</div>
+		</section>
+	{/each}
 </div>
