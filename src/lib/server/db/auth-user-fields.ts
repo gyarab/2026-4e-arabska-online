@@ -1,7 +1,10 @@
+import type { BetterAuthOptions } from 'better-auth';
+
 export const authUserFields = {
 	initials: {
 		type: 'string',
 		required: true,
+		input: false,
 	},
 	class: {
 		type: 'string',
@@ -12,5 +15,6 @@ export const authUserFields = {
 		type: 'string',
 		required: true,
 		defaultValue: 'student',
+		input: false,
 	},
-} as const;
+} as const satisfies NonNullable<BetterAuthOptions['user']>['additionalFields'];

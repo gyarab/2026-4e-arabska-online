@@ -15,5 +15,6 @@
 	"loginCouldNotStart": "Could not start sign-in. Please try again later.",
 	"loginNotConfigured": "Sign-in not configured.",
 	"log_out": "Log out",
-	"login_intro": "Sign in with your school account and join the community!"
+	"login_intro": "Sign in with your school account and join the community!",
+	"profile": "Profile"
 }

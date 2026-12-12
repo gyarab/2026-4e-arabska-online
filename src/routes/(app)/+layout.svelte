@@ -8,20 +8,20 @@
 	import { fade } from 'svelte/transition';
 	import '/src/routes/layout.css';
 
-	let { children } = $props();
+	let { children, data } = $props();
 </script>
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<Navbar />
+<Navbar user={data.user}/>
 <Topbar />
 <ModeWatcher disableTransitions={false} />
 
 <div class="workspace">
 	{#key page.url.pathname}
-		<div in:fade={{ duration: 150 }}>
+		<div in:fade={{ duration: 200 }}>
 			{@render children()}
 		</div>
 	{/key}

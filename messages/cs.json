@@ -7,5 +7,13 @@
 	"about": "Info",
 	"home": "Domů",
 	"share": "Sdílet",
-	"read_more": "Číst více"
+	"read_more": "Číst více",
+	"login": "Přihlásit se",
+	"welcome_to": "Vítejte v",
+	"sign_in_with_google": "Přihlásit se přes Google",
+	"loginCouldNotStart": "Přihlášení se nepodařilo spustit. Zkuste to prosím později.",
+	"loginNotConfigured": "Přihlášení není nakonfigurováno.",
+	"log_out": "Odhlásit se",
+	"login_intro": "Přihlaste se pomocí svého školního účtu a připojte se ke komunitě!",
+	"profile": "Profil"
 }

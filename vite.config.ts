@@ -9,7 +9,7 @@ export default defineConfig({
 	plugins: [
 		tailwindcss(),
 		sveltekit({
-			alias: { '$lib': 'src/lib' },
+			alias: { $lib: 'src/lib' },
 			compilerOptions: {
 				// Force runes mode for the project, except for libraries. Can be removed in svelte 6.
 				runes: ({ filename }) =>
@@ -31,5 +31,9 @@ export default defineConfig({
 	],
 	server: {
 		allowedHosts: ['.share.zrok.io'],
+	},
+	build: {
+		minify: false,
+		sourcemap: true,
 	},
 });

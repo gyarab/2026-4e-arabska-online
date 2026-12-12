@@ -25,9 +25,8 @@ const handlePortal: Handle = async ({ event, resolve }) => {
 
 	const origin = event.request.headers.get('origin');
 	const authOrigin = getAuthOrigin(event.url);
-	if (origin && origin !== authOrigin) {
+	if (origin && origin !== authOrigin)
 		return new Response('Invalid request origin', { status: 403 });
-	}
 
 	try {
 		const clientAddress = event.getClientAddress();
@@ -40,10 +39,11 @@ const handlePortal: Handle = async ({ event, resolve }) => {
 
 	const auth = await getAuth();
 	const authRoute = event.url.pathname.startsWith('/api/auth');
+	const loginRoute = event.route.id === '/(guest)/login';
+
 	event.locals.user =
 		authRoute || !auth ? null : await getUser(auth, event.request.headers);
-
-	const publicRoute = authRoute || ['/login'].includes(event.url.pathname);
+	const publicRoute = authRoute || loginRoute;
 	if (!event.locals.user && !publicRoute) redirect(303, '/login');
 
 	let response: Response;
@@ -58,4 +58,5 @@ const handlePortal: Handle = async ({ event, resolve }) => {
 
 	return response;
 };
+
 export const handle: Handle = sequence(handlePortal, handleParaglide);

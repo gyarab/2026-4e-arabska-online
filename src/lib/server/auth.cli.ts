@@ -1,4 +1,4 @@
-import { betterAuth, env } from 'better-auth';
+import { betterAuth, env, type BetterAuthOptions } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { drizzle } from 'drizzle-orm/postgres-js';
 import postgres from 'postgres';
@@ -34,4 +34,4 @@ export const auth = betterAuth({
 			overrideUserInfoOnSignIn: true,
 		},
 	},
-});
+} satisfies BetterAuthOptions);

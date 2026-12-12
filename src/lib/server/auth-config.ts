@@ -1,6 +1,5 @@
 import {
 	DOMAIN,
-	getInitials,
 	isApprovedAccount,
 	isEditor,
 	isTeacher as isStaff,
@@ -10,6 +9,7 @@ import { betterAuth, type BetterAuthOptions, type BetterAuthPlugin } from 'bette
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { getMigrations } from 'better-auth/db/migration';
 import { authUserFields } from './db/auth-user-fields';
+import { getInitials } from '$lib/helpers';
 
 export interface AuthSettings {
 	baseURL: string;
@@ -48,8 +48,8 @@ export async function createAuth(
 		},
 		session: {
 			modelName: 'auth_session',
-			expiresIn: 7 * 60,
-			updateAge: 86400,
+			// expiresIn: 7 * 3600,
+			// updateAge: 86400,
 			cookieCache: { enabled: false },
 		},
 		socialProviders: {
