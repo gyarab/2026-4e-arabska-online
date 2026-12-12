@@ -65,7 +65,7 @@
 				aria-current={isActive(link.path) ? 'page' : undefined}
 			>
 				<HoverIcon emoji={link.icon} size="text-lg" />
-				<span class="px-1 font-mono">
+				<span class="px-1 font-mono text-lg">
 					{link.label}
 				</span>
 			</a>
@@ -75,7 +75,7 @@
 	<div class="grow"></div>
 	<hr class="h-2 opacity-40" />
 
-	<div class="flex flex-row items-center justify-between">
+	<div class="flex flex-row items-center justify-between px-1">
 		<button onclick={toggleMode} class="group px-1" aria-label="Toggle dark mode">
 			<HoverIcon emoji={mode.current === 'dark' ? 'moon' : 'sun'} />
 		</button>
@@ -89,20 +89,11 @@
 			{currentLocale}
 		</button>
 
-		<!-- <form method="POST" action="/logout">
-			<button
-				class="group flex px-1 text-red-600 hover:text-red-500"
-				aria-label={m.log_out()}
-			>
-				<HoverIcon emoji="logout-circle" />
-			</button>
-		</form> -->
 	</div>
 
 	<div class="flex flex-row py-2">
 		<a
 			href={resolve('/(app)/profile')}
-			target="_blank"
 			rel="noopener noreferrer"
 			class="group flex w-full flex-row items-center gap-2 font-mono"
 		>

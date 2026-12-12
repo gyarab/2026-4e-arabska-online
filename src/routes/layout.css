@@ -38,7 +38,7 @@ html {
 .dark .selected {
 	@apply bg-blue-400/40 text-gray-100;
 }
-.center-all {
+.all-center {
 	@apply flex items-center justify-center;
 }
 
@@ -47,7 +47,7 @@ html {
 }
 
 .navbar {
-	@apply z-80 mx-4 w-(--navbar-width) rounded-xl bg-slate-200 px-3 py-2;
+	@apply z-80 mx-4 w-(--navbar-width-3) max-w-full rounded-xl bg-slate-200 px-3 py-2 md:w-(--navbar-width);
 	position: fixed;
 	inset-block: var(--m-nav);
 }

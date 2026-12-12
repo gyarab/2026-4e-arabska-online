@@ -3,7 +3,7 @@ import type { BetterAuthOptions } from 'better-auth';
 export const authUserFields = {
 	initials: {
 		type: 'string',
-		required: true,
+		required: false,
 		input: false,
 	},
 	class: {

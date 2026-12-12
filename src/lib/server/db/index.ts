@@ -5,10 +5,13 @@ import * as schema from './schema';
 
 if (!env.DATABASE_URL) throw new Error('DATABASE_URL is not set');
 
-const isLocal = env.DATABASE_URL.includes('localhost')
+const dbUrl = new URL(env.DATABASE_URL);
+const isRequired =
+	dbUrl.hostname !== 'localhost' && dbUrl.searchParams.get('sslmode') !== 'disable';
+
 const client = postgres(env.DATABASE_URL, {
-    max: 10,
-    ssl: isLocal ? false : 'require'
+	max: 10,
+	ssl: isRequired ? 'require' : false,
 });
 
 export const db = drizzle(client, { schema });

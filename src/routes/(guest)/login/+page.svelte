@@ -3,6 +3,7 @@
 	import { m } from '$lib/paraglide/messages';
 	import { mode, toggleMode } from 'mode-watcher';
 	import type { PageProps } from './$types';
+	import { fade } from 'svelte/transition';
 
 	let { data }: PageProps = $props();
 </script>
@@ -14,7 +15,10 @@
 <div
 	class="flex min-h-dvh flex-col place-items-center gap-20 px-[6%] py-20 sm:flex-row lg:px-[10%]"
 >
-	<div class="flex w-full flex-col items-center sm:max-w-1/3">
+	<div
+		class="flex w-full flex-col items-center sm:max-w-1/3"
+		transition:fade={{ duration: 300 }}
+	>
 		<span
 			class="brand-mark size-24 rounded-2xl text-4xl"
 			style="font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;"
