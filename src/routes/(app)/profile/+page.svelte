@@ -23,7 +23,7 @@
 	-->
 
 	<section
-		class="bg-main flex flex-row gap-4 rounded-2xl p-4 shadow-xl sm:p-6 border border-stone-400/40"
+		class="bg-main flex flex-row gap-4 rounded-2xl border border-stone-400/40 p-4 shadow-xl sm:p-6"
 		in:fade={{ duration: 400, delay: 100 }}
 	>
 		<div
@@ -35,7 +35,7 @@
 				{getInitials(user.name)}
 			{/if}
 		</div>
-		<div>
+		<div class="tracking-wide">
 			<h3 class="group cursor-pointer text-lg">
 				<HoverIcon emoji="account-box" />
 				{user.name}
@@ -44,6 +44,29 @@
 				<HoverIcon emoji="mail" />
 				{user.email}
 			</a>
+		</div>
+	</section>
+
+	<section
+		class="bg-main flex flex-col gap-4 rounded-2xl border border-stone-400/40 p-4 shadow-xl sm:px-6"
+		in:fade={{ duration: 400, delay: 500 }}
+	>
+		<header class="">
+			<HoverIcon emoji="gradution-cap"/>
+			<h2 class="text-xl font-semibold">School information</h2>
+		</header>
+
+		<hr class="opacity-60"/>
+
+		<div class="tracking-wide">
+			<h3 class="group">
+				<HoverIcon emoji="group" />
+				Not assigned
+			</h3>
+			<p class="group opacity-80">
+				<HoverIcon emoji="map-pin-time" />
+				{user.createdAt}
+			</p>
 		</div>
 	</section>
 

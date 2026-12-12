@@ -37,10 +37,7 @@ html {
 
 :root {
 	--m-nav: 1rem;
-	color-scheme: light;
-}
-:root .dark {
-	color-scheme: dark;
+	color-scheme: light dark;
 }
 
 .navbar {
@@ -53,8 +50,8 @@ html {
 }
 
 .workspace {
-	@apply px-6 md:ml-(--navbar-width-2);
-	/* flex-grow: 1; */
+	@apply md:ml-(--navbar-width-2);
+	padding-inline: 1rem;
 }
 
 .navspace {

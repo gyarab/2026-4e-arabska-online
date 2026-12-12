@@ -1,11 +1,41 @@
-<script>
-	import { m } from "$lib/paraglide/messages";
+<script lang="ts">
+	import { resolve } from '$app/paths';
+	import HoverIcon from '$lib/components/HoverIcon.svelte';
+	import { m } from '$lib/paraglide/messages';
+	import { fade } from 'svelte/transition';
+	import type { PageProps } from './$types';
 
+	let { data }: PageProps = $props();
+
+	const links = [
+		{ path: '/(app)/news', icon: 'newspaper', label: m.news(), call: m.news_call() },
+		{ path: '/(app)/about', icon: 'user', label: m.profile(), call: m.profile_call() },
+	] as const;
 </script>
 
 <svelte:head>
-    <title>{m.home()}</title>
+	<title>{m.home()}</title>
 </svelte:head>
 
-<h1>Welcome to SvelteKit</h1>
-<p>Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read the documentation</p>
+<div>
+	<div class="mb-4 px-2 text-2xl font-semibold">
+		Hi {data.user.name.split(' ', 1)}!
+	</div>
+
+	<section
+		class="bg-main rounded-2xl border border-stone-400/20 p-4 shadow-xl sm:p-6"
+		in:fade={{ duration: 400, delay: 100 }}
+	>
+		<div class="flex flex-col gap-2">
+			{#each links as link (link.label)}
+				<div class="flex flex-row gap-8">
+					{link.call}
+					<a href={resolve(link.path)} aria-label={link.label}>
+						<HoverIcon emoji={link.icon} />
+						{link.label}
+					</a>
+				</div>
+			{/each}
+		</div>
+	</section>
+</div>

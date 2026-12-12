@@ -7,6 +7,7 @@
 	import { getLocale, locales, setLocale } from '$lib/paraglide/runtime';
 	import { type User } from 'better-auth';
 	import { mode, toggleMode } from 'mode-watcher';
+	import { tick } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import HoverIcon from './HoverIcon.svelte';
 
@@ -20,11 +21,23 @@
 		setLocale(nextLocale);
 		currentLocale = nextLocale;
 	}
+
+	function toggleTheme() {
+		if (!document.startViewTransition) {
+			toggleMode();
+			return;
+		}
+		document.startViewTransition(async () => {
+			toggleMode();
+			await tick();
+		});
+	}
+
 	const links = [
 		{ path: '/(app)', icon: 'home-9', label: m.home() },
 		{ path: '/(app)/news', icon: 'newspaper', label: m.news() },
 		{ path: '/(app)/about', icon: 'information', label: m.about() },
-		{ path: '/(app)/about', icon: null, label: m.profile() },
+		{ path: '/(app)/profile', icon: null, label: m.profile() },
 	] as const;
 
 	function isActive(path: (typeof links)[number]['path']) {
@@ -76,16 +89,20 @@
 	</nav>
 
 	<div class="grow"></div>
-	<hr class="h-2 opacity-40" />
+	<hr class="h-2 opacity-30" />
 
 	<div class="flex flex-row items-center justify-between px-1">
-		<button onclick={toggleMode} class="group px-1" aria-label="Toggle dark mode">
+		<button
+			onclick={toggleTheme}
+			class="group cursor-pointer px-1"
+			aria-label="Toggle dark mode"
+		>
 			<HoverIcon emoji={mode.current === 'dark' ? 'moon' : 'sun'} />
 		</button>
 
 		<button
 			onclick={changeLocale}
-			class="group flex flex-row gap-1 px-1 text-lg font-medium uppercase"
+			class="group flex cursor-pointer flex-row gap-1 px-1 text-lg font-medium uppercase"
 			aria-label="Change language"
 		>
 			<HoverIcon emoji="global" />
