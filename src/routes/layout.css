@@ -17,13 +17,6 @@
 	--navbar-width-3: calc(var(--navbar-width) + 2rem);
 }
 
-:root {
-	color-scheme: light;
-}
-:root .dark {
-	color-scheme: dark;
-}
-
 html {
 	background-color: var(--surface);
 	color: var(--color);
@@ -44,6 +37,10 @@ html {
 
 :root {
 	--m-nav: 1rem;
+	color-scheme: light;
+}
+:root .dark {
+	color-scheme: dark;
 }
 
 .navbar {
@@ -79,6 +76,13 @@ html {
 	@apply my-2 flex justify-between;
 	/* border-top: 1px solid #aaa; */
 	/* border-bottom: 1px solid #ccc; */
+}
+
+.bg-main {
+	@apply bg-neutral-50/80 text-black;
+}
+.dark .bg-main {
+	@apply bg-neutral-800/80 text-white;
 }
 
 .btn-primary {

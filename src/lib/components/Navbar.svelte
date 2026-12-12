@@ -24,6 +24,7 @@
 		{ path: '/(app)', icon: 'home-9', label: m.home() },
 		{ path: '/(app)/news', icon: 'newspaper', label: m.news() },
 		{ path: '/(app)/about', icon: 'information', label: m.about() },
+		{ path: '/(app)/about', icon: null, label: m.profile() },
 	] as const;
 
 	function isActive(path: (typeof links)[number]['path']) {
@@ -43,7 +44,7 @@
 {/if}
 
 <aside
-	class="navbar flex flex-col transition-transform duration-350 ease-out
+	class="navbar flex flex-col overflow-y-auto transition-transform duration-350 ease-out
 	{navbar.open ? '' : 'max-md:-translate-x-80'}"
 >
 	<span
@@ -54,21 +55,23 @@
 	</span>
 
 	<nav class="flex flex-col gap-2">
-		{#each links as link (link.path)}
-			<a
-				href={resolve(link.path)}
-				class="group items-center rounded px-2 py-1
+		{#each links as link (link.icon)}
+			{#if link.icon}
+				<a
+					href={resolve(link.path)}
+					class="group items-center rounded px-2 py-1
 					{isActive(link.path) ? 'selected' : 'hover:bg-base-200 dark:hover:bg-base-800'}"
-				onclick={() => {
-					navbar.open = false;
-				}}
-				aria-current={isActive(link.path) ? 'page' : undefined}
-			>
-				<HoverIcon emoji={link.icon} size="text-lg" />
-				<span class="px-1 font-mono text-lg">
-					{link.label}
-				</span>
-			</a>
+					onclick={() => {
+						navbar.open = false;
+					}}
+					aria-current={isActive(link.path) ? 'page' : undefined}
+				>
+					<HoverIcon emoji={link.icon} size="text-lg" />
+					<span class="px-1 font-mono text-lg">
+						{link.label}
+					</span>
+				</a>
+			{/if}
 		{/each}
 	</nav>
 
@@ -82,23 +85,24 @@
 
 		<button
 			onclick={changeLocale}
-			class="group flex flex-row gap-1 px-1 font-medium uppercase text-lg"
+			class="group flex flex-row gap-1 px-1 text-lg font-medium uppercase"
 			aria-label="Change language"
 		>
 			<HoverIcon emoji="global" />
 			{currentLocale}
 		</button>
-
 	</div>
 
 	<div class="flex flex-row py-2">
 		<a
 			href={resolve('/(app)/profile')}
+			onclick={() => (navbar.open = false)}
 			rel="noopener noreferrer"
-			class="group flex w-full flex-row items-center gap-2 font-mono"
+			class="group flex w-full flex-row items-center gap-2 rounded-2xl border font-mono
+				{isActive('/(app)/profile') ? 'border-gray-400' : 'border-transparent'}"
 		>
 			<span class="avatar blue">{getInitials(user.name)}</span>
-			<p class="font-bold">{user.name}</p>
+			<p class="leading-tight font-semibold tracking-wide">{user.name}</p>
 		</a>
 	</div>
 </aside>
