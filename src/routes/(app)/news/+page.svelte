@@ -12,11 +12,13 @@
 
 <!-- {#if user.role === 'editor'} -->
 {#if true}
-	<div class="news flex flex-col items-end justify-between">
+	<div class="news my-2 flex flex-col items-end justify-between">
 		<div class="flex w-full flex-row gap-1">
 			<h2>Editor</h2>
 			<div class="grow"></div>
-			<span>{m.school_news()}</span>
+			<span>
+				{m.school_news()}
+			</span>
 			<!-- <h2></h2> -->
 		</div>
 	</div>

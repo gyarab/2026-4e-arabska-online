@@ -17,7 +17,7 @@
 	class="flex min-h-dvh flex-col place-items-center gap-12 px-[6%] py-20 sm:flex-col lg:px-[10%]"
 >
 	<div
-		class="flex w-full flex-col items-center gap-4 md:max-w-2/3"
+		class="flex w-full flex-col items-center md:max-w-2/3"
 		transition:fade={{ duration: 300 }}
 	>
 		<span
@@ -26,7 +26,7 @@
 		>
 			GA
 		</span>
-		<h3 class="font-mono text-xl tracking-[0.2em] uppercase md:text-2xl">
+		<h3 class="font-mono text-xl text-center mt-4 all-center tracking-[0.2em] uppercase md:text-2xl h-12">
 			Gymnázium Arabská
 		</h3>
 	</div>
@@ -45,10 +45,10 @@
 			<form method="POST" action="?/google">
 				<button
 					type="submit"
-					class="btn-primary h-10 w-full cursor-pointer gap-2 rounded-lg font-mono text-lg tracking-tighter"
+					class="btn-primary w-full cursor-pointer rounded-lg font-mono text-lg tracking-tighter"
 				>
-					<HoverIcon emoji="google" size="text-lg" />
-					{m.sign_in_with_google()}
+					<HoverIcon emoji="google" size="text-lg xs:p-1" />
+					<p class="inline">{m.sign_in_with_google()}</p>
 				</button>
 			</form>
 		{:else}
@@ -66,8 +66,8 @@
 
 	<button
 		onclick={changeLocale}
-		class="group border-arab fixed bottom-4 left-5 cursor-pointer rounded-xl
-			bg-2 px-1.5 py-2.5 text-lg font-medium uppercase"
+		class="group border-arab fixed bottom-4 left-5 h-12 w-14
+			cursor-pointer rounded-xl bg-2 text-lg font-medium uppercase"
 		aria-label="Change language"
 	>
 		<HoverIcon emoji="global" />

@@ -36,7 +36,7 @@
 			{/if}
 		</div>
 		<div class="tracking-wide xs:tracking-wider">
-			<h3 class="group cursor-pointer text-lg">
+			<h3 class="group cursor-pointer text-lg overflow-narrow">
 				<HoverIcon emoji="account-box" />
 				{user.name}
 			</h3>
