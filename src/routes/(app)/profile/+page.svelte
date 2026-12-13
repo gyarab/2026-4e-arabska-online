@@ -15,7 +15,7 @@
 	<title>{m.profile()}</title>
 </svelte:head>
 
-<div class="flex w-full max-w-3xl flex-col gap-6 py-2 mx-auto">
+<div class="mx-auto flex w-full max-w-3xl flex-col gap-6 py-2">
 	<!--
 	<header>
 		<h1 class="text-2xl font-bold tracking-tight">My Profile</h1>
@@ -36,7 +36,7 @@
 				{getInitials(user.name)}
 			{/if}
 		</div>
-		<div class="tracking-wide xs:tracking-wider login-btn">
+		<div class="login-btn tracking-wide xs:tracking-wider">
 			<h3 class="group overflow-narrow cursor-pointer text-lg">
 				<HoverIcon emoji="account-box" />
 				{user.name}

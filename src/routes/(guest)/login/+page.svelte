@@ -14,7 +14,7 @@
 </svelte:head>
 
 <div
-	class="flex min-h-dvh flex-col all-center gap-12 xl:gap-20 px-[6%] py-20 sm:flex-col lg:px-[10%] gradient"
+	class="all-center gradient flex min-h-dvh flex-col gap-[clamp(2rem,3vw,6rem)] px-[6%] py-20 sm:flex-col lg:px-[10%]"
 >
 	<div
 		class="flex w-full flex-col items-center md:max-w-2/3"
@@ -26,7 +26,9 @@
 		>
 			GA
 		</span>
-		<h3 class="font-mono text-xl text-center mt-4 all-center tracking-[0.2em] uppercase xs:text-2xl h-12">
+		<h3
+			class="all-center mt-4 h-12 text-center font-mono text-xl tracking-[0.2em] uppercase xs:text-2xl"
+		>
 			Gymnázium Arabská
 		</h3>
 	</div>
@@ -45,7 +47,7 @@
 			<form method="POST" action="?/google">
 				<button
 					type="submit"
-					class="btn-primary w-full cursor-pointer rounded-lg min-h-10 font-mono text-lg tracking-tighter"
+					class="btn-primary min-h-10 w-full cursor-pointer rounded-lg font-mono text-lg tracking-tighter"
 				>
 					<HoverIcon emoji="google" size="text-lg xs:p-1 md:text-xl" />
 					<p class="inline">{m.sign_in_with_google()}</p>
@@ -56,10 +58,10 @@
 		{/if}
 	</section>
 
-	<section class="text-blue-600/90 dark:text-blue-400/90 space-x-6">
-		<HoverIcon emoji="chat-smile-3" size="text-2xl"/>
-		<HoverIcon emoji="team" size="text-2xl"/>
-		<HoverIcon emoji="newspaper" size="text-2xl"/>
+	<section class="space-x-6 text-blue-600/90 dark:text-blue-500">
+		<HoverIcon emoji="chat-smile-3" size="text-2xl" />
+		<HoverIcon emoji="team" size="text-2xl" />
+		<HoverIcon emoji="newspaper" size="text-2xl" />
 	</section>
 
 	<button

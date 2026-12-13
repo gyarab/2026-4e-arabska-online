@@ -16,9 +16,9 @@
 			<HoverIcon emoji="menu" />
 		</button>
 
-		<span class="font-mono text-xl xs:text-2xl">
+		<span class="font-mono text-xl xs:text-2xl sm:tracking-wider">
 			<!-- {page.data.topbarTitle ?? 'Gymnazium Arabska'} -->
-			 Gymnázium Arabská
+			Gymnázium Arabská
 		</span>
 
 		<div class="grow"></div>

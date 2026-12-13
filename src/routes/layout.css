@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
 @plugin '@tailwindcss/typography';
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -15,7 +15,7 @@
 	--accent-surface: light-dark(#ccddff, #334466);
 	--accent-color: light-dark(#2457e5, #9abbff);
 
-	--navbar-width: 12rem;
+	--navbar-width: 14rem;
 	--navbar-width-2: calc(var(--navbar-width) + 1rem);
 	--navbar-width-3: calc(var(--navbar-width) + 2rem);
 }
@@ -23,6 +23,7 @@
 html {
 	@apply bg-(--surface) transition-colors duration-300;
 	color: var(--color);
+	scrollbar-width: thin;
 }
 
 .selected {
@@ -62,7 +63,7 @@ html {
 }
 
 .navbar {
-	@apply z-80 mx-4 flex w-(--navbar-width-3) max-w-full flex-col rounded-xl bg-2 px-3 py-2 md:w-(--navbar-width);
+	@apply z-80 mx-4 flex w-(--navbar-width-2) max-w-full flex-col rounded-xl bg-2 px-3 py-2 md:w-(--navbar-width);
 	position: fixed;
 	inset-block: var(--m-nav);
 }

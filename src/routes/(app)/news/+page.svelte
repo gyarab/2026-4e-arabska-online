@@ -15,7 +15,9 @@
 	<div class="news my-2 flex flex-col items-end justify-between">
 		<div class="flex w-full flex-row gap-1">
 			<h2>Editor</h2>
+
 			<div class="grow"></div>
+
 			<span>
 				{m.school_news()}
 			</span>
@@ -29,5 +31,3 @@
 <div class="news">
 	<NewsArticle />
 </div>
-
-<!-- <a href={resolve('')}>paraglide</a> -->

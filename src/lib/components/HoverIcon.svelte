@@ -2,7 +2,7 @@
 	let {
 		emoji,
 		size = 'text-xl',
-		style
+		style,
 	}: {
 		emoji: string;
 		size?: string;

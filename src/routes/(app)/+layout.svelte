@@ -15,7 +15,7 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<Navbar user={data.user}/>
+<Navbar user={data.user} />
 <Topbar />
 <ModeWatcher disableTransitions={false} />
 

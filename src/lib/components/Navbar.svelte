@@ -51,7 +51,7 @@
 	{navbar.open ? '' : 'max-md:-translate-x-80'}"
 >
 	<span
-		class="flex w-full justify-center py-4 font-serif text-4xl"
+		class="flex w-full justify-center py-4 font-serif text-4xl tracking-wider"
 		style="font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;"
 	>
 		GA

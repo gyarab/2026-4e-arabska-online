@@ -1,7 +1,7 @@
 <script lang="ts">
+	import { ModeWatcher } from 'mode-watcher';
 	import 'remixicon/fonts/remixicon.css';
 	import '/src/routes/layout.css';
-	import { ModeWatcher } from 'mode-watcher';
 
 	let { children } = $props();
 </script>
