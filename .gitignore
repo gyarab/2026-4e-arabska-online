@@ -12,6 +12,7 @@ package-lock.json
 # OS
 .DS_Store
 Thumbs.db
+*.ps1
 
 # Env
 .env

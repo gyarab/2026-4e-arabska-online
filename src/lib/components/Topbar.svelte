@@ -17,7 +17,8 @@
 		</button>
 
 		<span class="font-mono text-xl xs:text-2xl">
-			{page.data.topbarTitle ?? 'Gymnazium Arabska'}
+			<!-- {page.data.topbarTitle ?? 'Gymnazium Arabska'} -->
+			 Gymnázium Arabská
 		</span>
 
 		<div class="grow"></div>

@@ -14,7 +14,7 @@
 </svelte:head>
 
 <div
-	class="flex min-h-dvh flex-col place-items-center gap-12 px-[6%] py-20 sm:flex-col lg:px-[10%]"
+	class="flex min-h-dvh flex-col all-center gap-12 xl:gap-20 px-[6%] py-20 sm:flex-col lg:px-[10%] gradient"
 >
 	<div
 		class="flex w-full flex-col items-center md:max-w-2/3"
@@ -26,18 +26,18 @@
 		>
 			GA
 		</span>
-		<h3 class="font-mono text-xl text-center mt-4 all-center tracking-[0.2em] uppercase md:text-2xl h-12">
+		<h3 class="font-mono text-xl text-center mt-4 all-center tracking-[0.2em] uppercase xs:text-2xl h-12">
 			Gymnázium Arabská
 		</h3>
 	</div>
 
 	<section
-		class="card flex w-full flex-col gap-4 rounded-3xl border border-slate-500 p-6 shadow-lg max-xs:px-4 md:max-w-2/3 lg:p-8"
+		class="card flex w-full flex-col gap-4 rounded-3xl border border-slate-500 bg-1 p-6 shadow-lg max-xs:px-4 md:max-w-2/3 lg:p-8"
 	>
-		<h1 class="text-center text-2xl font-medium tracking-tight lg:text-3xl">
+		<h1 class="text-center text-2xl font-medium tracking-tight sm:text-3xl">
 			{m.welcome_to()} Arabská Online
 		</h1>
-		<h4 class="mb-2 text-center tracking-wider opacity-75">
+		<h4 class="mb-2 text-center tracking-wider opacity-75 sm:text-lg">
 			{m.login_intro()}
 		</h4>
 
@@ -45,15 +45,21 @@
 			<form method="POST" action="?/google">
 				<button
 					type="submit"
-					class="btn-primary w-full cursor-pointer rounded-lg font-mono text-lg tracking-tighter"
+					class="btn-primary w-full cursor-pointer rounded-lg min-h-10 font-mono text-lg tracking-tighter"
 				>
-					<HoverIcon emoji="google" size="text-lg xs:p-1" />
+					<HoverIcon emoji="google" size="text-lg xs:p-1 md:text-xl" />
 					<p class="inline">{m.sign_in_with_google()}</p>
 				</button>
 			</form>
 		{:else}
 			<p class="mb-4 text-center text-red-500">{m.loginNotConfigured()}</p>
 		{/if}
+	</section>
+
+	<section class="text-blue-600/90 dark:text-blue-400/90 space-x-6">
+		<HoverIcon emoji="chat-smile-3" size="text-2xl"/>
+		<HoverIcon emoji="team" size="text-2xl"/>
+		<HoverIcon emoji="newspaper" size="text-2xl"/>
 	</section>
 
 	<button

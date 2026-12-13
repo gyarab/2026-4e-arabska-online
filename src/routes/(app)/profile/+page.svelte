@@ -15,7 +15,7 @@
 	<title>{m.profile()}</title>
 </svelte:head>
 
-<div class="flex w-full max-w-3xl flex-col gap-6">
+<div class="flex w-full max-w-3xl flex-col gap-6 py-2 mx-auto">
 	<!--
 	<header>
 		<h1 class="text-2xl font-bold tracking-tight">My Profile</h1>
@@ -24,10 +24,11 @@
 
 	<section
 		class="bg-main profile-card flex flex-col p-4 xs:flex-row xs:gap-4 sm:p-6"
-		in:fade={{ duration: 400, delay: 100 }}
+		in:fade|global={{ duration: 300 }}
 	>
 		<div
-			class="all-center size-14 rounded-full border-4 border-white bg-blue-100/95 text-2xl font-semibold text-blue-700 max-xs:ms-auto"
+			class="all-center size-14 rounded-full border-4 border-white bg-blue-100/95
+				text-2xl font-semibold text-blue-700 max-xs:ms-auto max-xs:-mb-2"
 		>
 			{#if user.image}
 				<img src={user.image} alt={user.name} />
@@ -35,8 +36,8 @@
 				{getInitials(user.name)}
 			{/if}
 		</div>
-		<div class="tracking-wide xs:tracking-wider">
-			<h3 class="group cursor-pointer text-lg overflow-narrow">
+		<div class="tracking-wide xs:tracking-wider login-btn">
+			<h3 class="group overflow-narrow cursor-pointer text-lg">
 				<HoverIcon emoji="account-box" />
 				{user.name}
 			</h3>
@@ -49,7 +50,7 @@
 
 	<section
 		class="bg-main profile-card flex flex-col gap-4 p-4 sm:px-6"
-		in:fade={{ duration: 400, delay: 500 }}
+		in:fade|global={{ duration: 500 }}
 	>
 		<header class="">
 			<HoverIcon emoji="gradution-cap" />
