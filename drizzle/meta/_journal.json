@@ -15,6 +15,13 @@
       "when": 1797251290471,
       "tag": "0001_massive_mantis",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797279635017,
+      "tag": "0002_productive_ozymandias",
+      "breakpoints": true
     }
   ]
 }

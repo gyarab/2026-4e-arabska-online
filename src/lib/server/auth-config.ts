@@ -56,13 +56,13 @@ export async function createAuth(
 				requireEmailVerification: true,
 				overrideUserInfoOnSignIn: true,
 				mapProfileToUser: (profile) => {
-					const email = profile.email.trim().toLowerCase();
+					const email = profile.email;
 					const verified = profile.email_verified;
 					const role = resolveRole(email, verified);
 
 					return {
-						class: '',
-						role,
+						// class: '',
+						role: role ?? '',
 					};
 				},
 			},
@@ -71,9 +71,7 @@ export async function createAuth(
 			user: {
 				create: {
 					before: async (user) => {
-						const unverified = user.emailVerified === false;
-						if (unverified) return false;
-
+						if (user.emailVerified === false) return false;
 						return {
 							data: {
 								initials: getInitials(user.name),
