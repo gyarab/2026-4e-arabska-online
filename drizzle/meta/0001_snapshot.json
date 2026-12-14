@@ -1,5 +1,5 @@
 {
-  "id": "712224f6-4ac7-4ed8-89b5-e36737a0a15f",
+  "id": "d0dcc521-b2a1-4a35-8ee4-ec13d766fabf",
   "prevId": "676faaa3-35c5-499e-b90a-c8dba120be34",
   "version": "7",
   "dialect": "postgresql",
@@ -307,11 +307,12 @@
           "notNull": true,
           "default": "now()"
         },
-        "initials": {
-          "name": "initials",
+        "role": {
+          "name": "role",
           "type": "text",
           "primaryKey": false,
-          "notNull": true
+          "notNull": true,
+          "default": "'student'"
         },
         "class": {
           "name": "class",
@@ -319,13 +320,6 @@
           "primaryKey": false,
           "notNull": true,
           "default": "''"
-        },
-        "role": {
-          "name": "role",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'student'"
         }
       },
       "indexes": {},

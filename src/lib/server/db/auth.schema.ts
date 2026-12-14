@@ -12,9 +12,8 @@ export const auth_user = pgTable("auth_user", {
     .defaultNow()
     .$onUpdate(() => /* @__PURE__ */ new Date())
     .notNull(),
-  initials: text("initials").notNull(),
-  class: text("class").default("").notNull(),
   role: text("role").default("student").notNull(),
+  class: text("class").default("").notNull(),
 });
 
 export const auth_session = pgTable(

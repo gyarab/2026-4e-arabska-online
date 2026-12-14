@@ -34,9 +34,8 @@ CREATE TABLE "auth_user" (
 	"image" text,
 	"created_at" timestamp DEFAULT now() NOT NULL,
 	"updated_at" timestamp DEFAULT now() NOT NULL,
-	"initials" text NOT NULL,
-	"class" text DEFAULT '' NOT NULL,
 	"role" text DEFAULT 'student' NOT NULL,
+	"class" text DEFAULT '' NOT NULL,
 	CONSTRAINT "auth_user_email_unique" UNIQUE("email")
 );
 --> statement-breakpoint
