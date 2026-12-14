@@ -9,7 +9,7 @@
 			onclick={() => {
 				navbar.open = !navbar.open;
 			}}
-			class="group mr-4 cursor-pointer transition-all xs:mr-6 xs:px-2 md:hidden"
+			class="group cursor-pointer pr-4 transition-all xs:mr-6 xs:px-2 md:hidden"
 			aria-label="Toggle navigation"
 		>
 			<HoverIcon emoji="menu" />

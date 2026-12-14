@@ -77,9 +77,8 @@ html {
 }
 
 .topbar {
-	@apply sticky z-30 m-4 flex h-18 rounded-xl bg-2 transition-all md:ml-(--navbar-width-3);
+	@apply sticky z-30 m-4 flex h-18 p-4 rounded-xl bg-2 transition-all md:ml-(--navbar-width-3);
 	top: 0;
-	padding: 0 20px;
 	justify-content: space-between;
 	align-items: center;
 }

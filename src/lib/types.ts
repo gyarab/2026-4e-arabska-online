@@ -4,4 +4,9 @@ export type AuthUser = Awaited<
 	ReturnType<typeof createAuth>
 >['$Infer']['Session']['user'];
 
-export type UserRole = 'student' | 'staff' | 'editor' | 'admin';
+const USER_ROLES = ['student', 'staff'] as const;
+export type UserRole = (typeof USER_ROLES)[number] & {};
+
+export function isUserRole(value: unknown): value is UserRole {
+	return USER_ROLES.some((role) => role === value);
+}

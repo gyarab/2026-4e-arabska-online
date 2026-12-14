@@ -32,11 +32,9 @@ export function isApprovedAccount(email: string, verified: boolean) {
 }
 
 export function resolveRole(email: string, verified: boolean): UserRole | null {
-	if (verified == false) return null;
+	if (!verified) return null;
 
-	if (isAdmin(email)) return 'admin';
-	if (isEditor(email)) return 'editor';
-	else if (isStudent(email, verified)) return 'student';
+	if (isStudent(email, verified)) return 'student';
 	else if (isStaff(email, verified)) return 'staff';
 	else return null;
 }

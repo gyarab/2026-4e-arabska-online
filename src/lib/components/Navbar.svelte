@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { changeLocale, currentLocale, getInitials } from '$lib/helpers';
@@ -10,7 +11,7 @@
 	import { fade } from 'svelte/transition';
 	import HoverIcon from './HoverIcon.svelte';
 
-	let { user }: { user: AuthUser } = $props();
+	let { user, showAdmin }: { user: AuthUser; showAdmin: boolean } = $props();
 
 	function toggleTheme() {
 		if (!document.startViewTransition) {
@@ -38,9 +39,7 @@
 {#if navbar.open}
 	<button
 		transition:fade={{ duration: 100 }}
-		onclick={() => {
-			navbar.open = false;
-		}}
+		onclick={() => (navbar.open = false)}
 		class="fixed inset-0 z-80 bg-black/40"
 		aria-label="Close navigation"
 	></button>
@@ -89,6 +88,18 @@
 		>
 			<HoverIcon emoji={mode.current === 'dark' ? 'moon' : 'sun'} />
 		</button>
+
+		{#if showAdmin}
+			<button
+				class="group cursor-pointer px-1"
+				onclick={() => {
+					navbar.open = false;
+					goto(resolve('/(app)/admin'));
+				}}
+			>
+				<HoverIcon emoji="admin" />
+			</button>
+		{/if}
 
 		<button
 			onclick={changeLocale}
