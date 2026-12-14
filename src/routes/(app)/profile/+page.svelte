@@ -2,13 +2,13 @@
 	import HoverIcon from '$lib/components/HoverIcon.svelte';
 	import { getInitials } from '$lib/helpers';
 	import { m } from '$lib/paraglide/messages';
-	import type { User } from 'better-auth';
+	import type { AuthUser } from '$lib/types';
 	import { fade } from 'svelte/transition';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 
-	const user: User = $derived(data.user);
+	const user: AuthUser = $derived(data.user);
 </script>
 
 <svelte:head>

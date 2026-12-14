@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { page } from '$app/state';
 	import { navbar } from '$lib/navbar.svelte';
 	import HoverIcon from './HoverIcon.svelte';
 </script>

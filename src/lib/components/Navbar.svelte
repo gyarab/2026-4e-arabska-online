@@ -4,13 +4,13 @@
 	import { changeLocale, currentLocale, getInitials } from '$lib/helpers';
 	import { navbar } from '$lib/navbar.svelte';
 	import { m } from '$lib/paraglide/messages';
-	import { type User } from 'better-auth';
+	import type { AuthUser } from '$lib/types';
 	import { mode, toggleMode } from 'mode-watcher';
 	import { tick } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import HoverIcon from './HoverIcon.svelte';
 
-	let { user }: { user: User } = $props();
+	let { user }: { user: AuthUser } = $props();
 
 	function toggleTheme() {
 		if (!document.startViewTransition) {

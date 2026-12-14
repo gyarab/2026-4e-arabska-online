@@ -1,11 +1,12 @@
-import type { Session, User } from 'better-auth';
+import type { AuthUser } from '$lib/types';
+import type { Session } from 'better-auth';
 
 // See https://svelte.dev/docs/kit/types#app.d.ts
 // for information about these interfaces
 declare global {
 	namespace App {
 		interface Locals {
-			user: User | null;
+			user: AuthUser | null;
 			session: Session | null;
 		}
 
@@ -14,7 +15,7 @@ declare global {
 		// interface PageState {}
 		// interface Platform {}
 	}
-	declare const __BUILD_TIME__: string;
+	const __BUILD_TIME__: string;
 }
 
 export {};

@@ -1,15 +1,9 @@
-import {
-	DOMAIN,
-	isApprovedAccount,
-	isEditor,
-	isTeacher as isStaff,
-	isStudent,
-} from '$lib/access';
+import { DOMAIN, isApprovedAccount, resolveRole } from '$lib/access';
+import { getInitials } from '$lib/helpers';
 import { betterAuth, type BetterAuthOptions, type BetterAuthPlugin } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { getMigrations } from 'better-auth/db/migration';
 import { authUserFields } from './db/auth-user-fields';
-import { getInitials } from '$lib/helpers';
 
 export interface AuthSettings {
 	baseURL: string;
@@ -63,14 +57,10 @@ export async function createAuth(
 				overrideUserInfoOnSignIn: true,
 				mapProfileToUser: (profile) => {
 					const email = profile.email.trim().toLowerCase();
-					const verified = profile.email_verified === true;
-					let role: 'student' | 'staff' | 'editor' = 'student';
-
-					if (isEditor(email, verified)) role = 'editor';
-					else if (isStaff(email, verified)) role = 'staff';
+					const verified = profile.email_verified;
+					const role = resolveRole(email, verified);
 
 					return {
-						initials: getInitials(profile.name),
 						class: '',
 						role,
 					};
@@ -81,20 +71,12 @@ export async function createAuth(
 			user: {
 				create: {
 					before: async (user) => {
-						const email = user.email.trim().toLowerCase();
-						const verified = user.emailVerified === true;
-						let role: 'student' | 'staff' | 'editor';
-
-						if (isEditor(email, verified)) role = 'editor';
-						else if (isStudent(email, verified)) role = 'student';
-						else if (isStaff(email, verified)) role = 'staff';
-						else return false;
+						const unverified = user.emailVerified === false;
+						if (unverified) return false;
 
 						return {
 							data: {
 								initials: getInitials(user.name),
-								class: '',
-								role,
 							},
 						};
 					},

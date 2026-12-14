@@ -12,7 +12,7 @@ export const auth_user = pgTable("auth_user", {
     .defaultNow()
     .$onUpdate(() => /* @__PURE__ */ new Date())
     .notNull(),
-  initials: text("initials"),
+  initials: text("initials").notNull(),
   class: text("class").default("").notNull(),
   role: text("role").default("student").notNull(),
 });

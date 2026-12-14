@@ -16,7 +16,10 @@ export const variables = defineEnvVars({
 	DATABASE_URL: {
 		schema: (value) => value,
 	},
-	EDITOR_EMAIL_ALLOWLIST: {
+	EDITOR_ALLOWLIST: {
+		schema: (value) => value,
+	},
+	ADMIN_ALLOWLIST: {
 		schema: (value) => value,
 	},
 });

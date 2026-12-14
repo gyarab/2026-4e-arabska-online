@@ -1,5 +1,5 @@
-@import 'tailwindcss';
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+@import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -63,7 +63,7 @@ html {
 }
 
 .navbar {
-	@apply z-80 mx-4 flex w-(--navbar-width-2) max-w-full flex-col rounded-xl bg-2 px-3 py-2 md:w-(--navbar-width);
+	@apply z-80 mx-4 flex w-(--navbar-width) max-w-full flex-col rounded-xl bg-2 px-3 py-2;
 	position: fixed;
 	inset-block: var(--m-nav);
 }

@@ -1,7 +1,7 @@
 import * as env from '$app/env/private';
 import { getRequestEvent } from '$app/server';
-import { isApprovedAccount } from '$lib/access';
-import type { User } from 'better-auth/client';
+import { resolveRole } from '$lib/access';
+import type { AuthUser } from '$lib/types';
 import { sveltekitCookies } from 'better-auth/svelte-kit';
 import { createAuth } from './auth-config';
 import { db } from './db';
@@ -38,7 +38,7 @@ export async function getAuth() {
 	const baseURL = getAuthOrigin(getRequestEvent().url) ?? settings.baseURL;
 	const cachedAuth = authByOrigin.get(baseURL);
 	if (cachedAuth) return cachedAuth;
-	console.debug('no cachedAuth')
+	console.debug('no cachedAuth');
 
 	const pending = Promise.allSettled(authByOrigin.values()).then(() => {
 		return createAuth(db, {
@@ -57,12 +57,12 @@ export async function getAuth() {
 export async function getUser(
 	auth: Awaited<ReturnType<typeof createAuth>>,
 	headers: Headers,
-): Promise<User | null> {
+): Promise<AuthUser | null> {
 	const session = await auth.api.getSession({ headers });
 	if (!session) return null;
 
 	const user = session.user;
-	if (!isApprovedAccount(user.email, user.emailVerified)) return null;
+	if (resolveRole(user.email, user.emailVerified) === null) return null;
 
 	return user ?? null;
 }
