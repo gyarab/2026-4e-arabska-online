@@ -27,7 +27,7 @@ html {
 }
 
 .selected {
-	@apply rounded-lg bg-blue-500/30 text-gray-900 transition-colors;
+	@apply rounded-xl bg-blue-500/30 text-gray-900 transition-colors;
 }
 .dark .selected {
 	@apply bg-blue-400/40 text-gray-100;

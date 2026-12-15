@@ -55,28 +55,27 @@ export async function createAuth(
 				disableIdTokenSignIn: true,
 				requireEmailVerification: true,
 				overrideUserInfoOnSignIn: true,
-				mapProfileToUser: (profile) => {
-					const email = profile.email;
-					const verified = profile.email_verified;
-					const role = resolveRole(email, verified);
-
-					return {
-						// class: '',
-						role: role ?? '',
-					};
-				},
 			},
 		},
 		databaseHooks: {
 			user: {
 				create: {
 					before: async (user) => {
-						if (user.emailVerified === false) return false;
+						const role = resolveRole(user.email, user.emailVerified);
+						if (role === null) return false;
 						return {
 							data: {
 								initials: getInitials(user.name),
+								role,
 							},
 						};
+					},
+				},
+			},
+			session: {
+				create: {
+					before: async () => {
+						// TODO: add class
 					},
 				},
 			},

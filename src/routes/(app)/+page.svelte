@@ -19,7 +19,8 @@
 
 <div>
 	<div class="mb-4 px-2 text-2xl font-semibold">
-		Hi {data.user.name.split(' ', 1)}!
+		{data.user.role === 'staff' ? m.hello() : m.hi()}
+		{data.user.name.split(' ', 1)}!
 	</div>
 
 	{#each links as link, i (link.label)}

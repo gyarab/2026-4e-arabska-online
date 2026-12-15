@@ -4,10 +4,12 @@ export const authUserFields = {
 	role: {
 		type: 'string',
 		required: true,
+		input: false,
 	},
 	class: {
 		type: 'string',
 		required: true,
 		defaultValue: '',
+		input: false,
 	},
 } as const satisfies NonNullable<BetterAuthOptions['user']>['additionalFields'];

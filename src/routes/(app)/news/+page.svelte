@@ -10,8 +10,7 @@
 	<title>{m.news()}</title>
 </svelte:head>
 
-<!-- {#if user.role === 'editor'} -->
-{#if true}
+{#if data.isEditor || data.isAdmin}
 	<div class="news my-2 flex flex-col items-end justify-between">
 		<div class="flex w-full flex-row gap-1">
 			<h2>Editor</h2>
@@ -28,6 +27,10 @@
 	<div class="h-4"></div>
 {/if}
 
-<div class="news">
-	<NewsArticle />
+<div class="news all-center">
+	{#each data.articles as article (article.slug)}
+		<NewsArticle {article} isEditor={data.isEditor} />
+	{:else}
+		<p class="max-w-lg border-slate-400/50 border w-full rounded-xl p-4 text-center">No published news yet.</p>
+	{/each}
 </div>

@@ -1,12 +1,22 @@
 <script lang="ts">
-	import { loremIpsum } from '$lib/helpers';
+	import { resolve } from '$app/paths';
 	import { m } from '$lib/paraglide/messages';
+	import type { ArticleCard } from '$lib/types';
 	import HoverIcon from './HoverIcon.svelte';
+
+	let { article, isEditor }: { article: ArticleCard; isEditor: boolean } = $props();
 </script>
 
-<div class="flex w-full flex-col gap-4 rounded-xl border border-gray-400 p-4">
-	<h2 class="text-2xl font-bold">{m.news_title()}</h2>
-	<p>{loremIpsum}</p>
+<article class="flex w-full flex-col gap-4 rounded-xl border border-gray-400 p-4">
+	<h2 class="text-2xl font-bold">{article.title ?? ''}</h2>
+
+	<p>{article.excerpt ?? article.summary ?? ''}</p>
+
+	{#if article.publishedAt}
+		<time>
+			{article.publishedAt.toLocaleDateString()}
+		</time>
+	{/if}
 
 	<div class="flex flex-row gap-2">
 		<button class="btn-primary rounded transition-colors">
@@ -17,11 +27,12 @@
 			<HoverIcon emoji="share-2" size="text-lg" />
 		</button>
 
-		{#if true}
+		{#if isEditor}
 			<div class="grow"></div>
-			<button class="btn group px-2 text-red-500">
-				<HoverIcon emoji="delete-bin" />
-			</button>
+			// TODO set href
+			<a href={resolve(`news`)} class="btn group px-2">
+				<HoverIcon emoji="edit" />
+			</a>
 		{/if}
 	</div>
-</div>
+</article>

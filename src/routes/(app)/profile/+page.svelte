@@ -49,15 +49,15 @@
 	</section>
 
 	<section
-		class="bg-main profile-card flex flex-col gap-4 p-4 sm:px-6"
+		class="bg-main profile-card flex flex-col p-4 sm:px-6"
 		in:fade|global={{ duration: 500 }}
 	>
-		<header class="">
+		<header>
 			<HoverIcon emoji="gradution-cap" />
 			<h2 class="text-xl font-semibold">School information</h2>
 		</header>
 
-		<hr class="opacity-60" />
+		<hr class="opacity-60 my-4" />
 
 		<div class="tracking-wider">
 			<h3 class="group">
@@ -66,7 +66,7 @@
 			</h3>
 			<p class="group opacity-80">
 				<HoverIcon emoji="map-pin-time" />
-				{user.createdAt}
+				{user.createdAt.toLocaleString()}
 			</p>
 		</div>
 	</section>
