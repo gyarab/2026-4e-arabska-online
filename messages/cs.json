@@ -20,5 +20,9 @@
 	"profile_call": "Prohlédněte si a upravte svůj profil!",
 	"not_assigned": "Nepřiřazeno",
 	"hi": "Ahoj",
-	"hello": "Dobrý den"
+	"hello": "Dobrý den",
+	"createArticle": "Vytvořit článek",
+	"private": "Soukromé",
+	"school": "Škola",
+	"public": "Veřejné"
 }

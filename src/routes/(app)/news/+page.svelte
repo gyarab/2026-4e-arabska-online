@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
+	import HoverIcon from '$lib/components/HoverIcon.svelte';
 	import NewsArticle from '$lib/components/NewsArticle.svelte';
 	import { m } from '$lib/paraglide/messages';
 	import type { PageProps } from './$types';
@@ -17,10 +19,7 @@
 
 			<div class="grow"></div>
 
-			<span>
-				{m.school_news()}
-			</span>
-			<!-- <h2></h2> -->
+			<a href={resolve('/(app)/news/create')}><HoverIcon emoji="add" /></a>
 		</div>
 	</div>
 
@@ -31,6 +30,8 @@
 	{#each data.articles as article (article.slug)}
 		<NewsArticle {article} isEditor={data.isEditor} />
 	{:else}
-		<p class="max-w-lg border-slate-400/50 border w-full rounded-xl p-4 text-center">No published news yet.</p>
+		<p class="w-full max-w-lg rounded-xl border border-slate-400/50 p-4 text-center">
+			No published news yet.
+		</p>
 	{/each}
 </div>

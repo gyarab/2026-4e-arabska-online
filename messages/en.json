@@ -20,5 +20,9 @@
 	"profile_call": "See and edit your profile!",
 	"not_assigned": "Not assigned",
 	"hi": "Hi",
-	"hello": "Hello"
+	"hello": "Hello",
+	"createArticle": "Create Article",
+	"private": "Private",
+	"school": "School",
+	"public": "Public"
 }

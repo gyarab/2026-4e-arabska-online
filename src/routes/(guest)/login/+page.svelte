@@ -20,12 +20,7 @@
 		class="flex w-full flex-col items-center md:max-w-2/3"
 		transition:fade={{ duration: 300 }}
 	>
-		<span
-			class="brand-mark size-24 rounded-3xl text-4xl"
-			style="font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;"
-		>
-			GA
-		</span>
+		<div class="ga-logo">GA</div>
 		<h3
 			class="all-center mt-4 h-12 text-center font-mono text-xl tracking-[0.2em] uppercase xs:text-2xl"
 		>
@@ -34,12 +29,12 @@
 	</div>
 
 	<section
-		class="card flex w-full flex-col gap-4 rounded-3xl border border-slate-500 bg-1 p-6 shadow-lg max-xs:px-4 md:max-w-2/3 lg:p-8"
+		class="z-5 w-full rounded-3xl border border-slate-500 bg-main p-6 shadow-lg max-xs:px-4 md:max-w-2/3 lg:p-8"
 	>
 		<h1 class="text-center text-2xl font-medium tracking-tight sm:text-3xl">
 			{m.welcome_to()} Arabská Online
 		</h1>
-		<h4 class="mb-2 text-center tracking-wider opacity-75 sm:text-lg">
+		<h4 class="my-4 mb-6 text-center tracking-wider opacity-75 sm:text-lg">
 			{m.login_intro()}
 		</h4>
 
@@ -58,7 +53,7 @@
 		{/if}
 	</section>
 
-	<section class="space-x-6 text-blue-600/90 dark:text-blue-500">
+	<section class="space-x-8 text-blue-400/30 dark:text-blue-500/30 bg-rot">
 		<HoverIcon emoji="chat-smile-3" size="text-2xl" />
 		<HoverIcon emoji="team" size="text-2xl" />
 		<HoverIcon emoji="newspaper" size="text-2xl" />

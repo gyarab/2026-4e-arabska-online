@@ -51,7 +51,7 @@ html {
 	@apply bg-neutral-50/80 text-black dark:bg-neutral-800/80 dark:text-white;
 }
 .gradient {
-	@apply bg-linear-to-br from-slate-100 via-blue-100/90 to-indigo-200/70;
+	@apply bg-linear-to-br from-blue-200/80 via-slate-200/80 to-indigo-200/80;
 }
 .dark .gradient {
 	@apply bg-radial from-blue-900/40 via-slate-950 to-neutral-900;
@@ -77,7 +77,7 @@ html {
 }
 
 .topbar {
-	@apply sticky z-30 m-4 flex h-18 p-4 rounded-xl bg-2 transition-all md:ml-(--navbar-width-3);
+	@apply sticky z-30 m-4 flex h-18 rounded-xl bg-2 p-4 transition-all md:ml-(--navbar-width-3);
 	top: 0;
 	justify-content: space-between;
 	align-items: center;
@@ -107,6 +107,10 @@ html {
 	@apply bg-gray-600/90 hover:bg-gray-600;
 }
 
+.bg-rot {
+	rotate: random(-5deg, 5deg);
+}
+
 .avatar {
 	@apply inline-flex size-8 shrink-0 items-center justify-center rounded-[50%] text-xs font-bold;
 }
@@ -114,8 +118,27 @@ html {
 	@apply bg-(--accent-surface) text-(--accent-color);
 }
 
-.brand-mark {
+.brand-logo {
 	@apply flex items-center justify-center font-medium;
 	color: whitesmoke;
 	background: linear-gradient(45deg, #3355dd, #7799ee);
+}
+
+.ga-logo {
+	--size: 120px;
+	width: var(--size);
+	aspect-ratio: 1;
+	display: grid;
+	place-items: center;
+
+	border-radius: 50%;
+	corner-shape: squircle;
+	background: linear-gradient(45deg, #3355dd, #7799ee);
+	color: whitesmoke;
+
+	font-family:
+		'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva,
+		Verdana, sans-serif;
+	font-size: calc(var(--size) * 0.42);
+	font-weight: 500;
 }

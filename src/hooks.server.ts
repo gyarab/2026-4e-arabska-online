@@ -22,7 +22,7 @@ const handleSecurity: Handle = async ({ event, resolve }) => {
 	for (const [header, value] of Object.entries(securityHeaders))
 		response.headers.set(header, value);
 
-	response.headers.set('Strict-Transport-Security', 'max-age=3600');
+	response.headers.set('Strict-Transport-Security', 'max-age=86400');
 
 	return response;
 };
@@ -69,4 +69,4 @@ const handlePortal: Handle = async ({ event, resolve }) => {
 	return response;
 };
 
-export const handle: Handle = sequence(handleSecurity, handlePortal, handleParaglide);
+export const handle: Handle = sequence(handleSecurity, handleParaglide, handlePortal);
