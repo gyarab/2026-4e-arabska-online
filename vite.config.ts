@@ -34,4 +34,7 @@ export default defineConfig({
 	server: {
 		allowedHosts: ['.share.zrok.io'],
 	},
+	build: {
+		cssMinify: false,
+	},
 });

@@ -26,16 +26,17 @@
 		class="bg-main profile-card flex flex-col p-4 xs:flex-row xs:gap-4 sm:p-6"
 		in:fade|global={{ duration: 300 }}
 	>
-		<div
-			class="all-center size-14 rounded-full border-4 border-white bg-blue-100/95
+		{#if user.image}
+			<img src={user.image} alt={user.name} />
+		{:else}
+			<div
+				class="all-center size-14 rounded-full border-4 border-white bg-blue-100/95
 				text-2xl font-semibold text-blue-700 max-xs:ms-auto max-xs:-mb-2"
-		>
-			{#if user.image}
-				<img src={user.image} alt={user.name} />
-			{:else}
+			>
 				{getInitials(user.name)}
-			{/if}
-		</div>
+			</div>
+		{/if}
+		
 		<div class="login-btn tracking-wide xs:tracking-wider">
 			<h3 class="group overflow-narrow cursor-pointer text-lg">
 				<HoverIcon emoji="account-box" />
@@ -57,7 +58,7 @@
 			<h2 class="text-xl font-semibold">School information</h2>
 		</header>
 
-		<hr class="opacity-60 my-4" />
+		<hr class="my-4 opacity-60" />
 
 		<div class="tracking-wider">
 			<h3 class="group">
