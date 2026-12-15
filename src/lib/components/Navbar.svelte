@@ -3,7 +3,6 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { changeLocale, currentLocale, getInitials } from '$lib/helpers';
-	import { navbar } from '$lib/navbar.svelte';
 	import { m } from '$lib/paraglide/messages';
 	import type { AuthUser } from '$lib/types';
 	import { mode, toggleMode } from 'mode-watcher';
@@ -11,7 +10,15 @@
 	import { fade } from 'svelte/transition';
 	import HoverIcon from './HoverIcon.svelte';
 
-	let { user, showAdmin }: { user: AuthUser; showAdmin: boolean } = $props();
+	let {
+		user,
+		showAdmin,
+		openNav = $bindable(),
+	}: {
+		user: AuthUser;
+		showAdmin: boolean;
+		openNav: boolean;
+	} = $props();
 
 	function toggleTheme() {
 		if (!document.startViewTransition) {
@@ -36,10 +43,10 @@
 	}
 </script>
 
-{#if navbar.open}
+{#if openNav}
 	<button
 		transition:fade={{ duration: 100 }}
-		onclick={() => (navbar.open = false)}
+		onclick={() => (openNav = false)}
 		class="fixed inset-0 z-80 bg-black/40"
 		aria-label="Close navigation"
 	></button>
@@ -47,7 +54,7 @@
 
 <aside
 	class="navbar overflow-y-auto transition-transform duration-350 ease-out
-	{navbar.open ? '' : 'max-md:-translate-x-80'}"
+	{openNav ? '' : 'max-md:-translate-x-80'}"
 >
 	<span
 		class="flex w-full justify-center py-4 font-serif text-4xl tracking-wider"
@@ -64,7 +71,7 @@
 					class="items-center rounded-lg px-2 py-1.5 hover:bg-slate-400/20
 						{isActive(link.path) ? 'selected' : 'hover:bg-base-200 dark:hover:bg-base-800'}"
 					onclick={() => {
-						navbar.open = false;
+						openNav = false;
 					}}
 					aria-current={isActive(link.path) ? 'page' : undefined}
 				>
@@ -93,7 +100,7 @@
 			<button
 				class="group cursor-pointer px-1"
 				onclick={() => {
-					navbar.open = false;
+					openNav = false;
 					goto(resolve('/(app)/admin'));
 				}}
 			>
@@ -102,7 +109,10 @@
 		{/if}
 
 		<button
-			onclick={changeLocale}
+			onclick={() => {
+				openNav = false;
+				changeLocale();
+			}}
 			class="group flex cursor-pointer flex-row gap-1 px-1 text-lg font-medium uppercase"
 			aria-label="Change language"
 		>
@@ -114,7 +124,7 @@
 	<div class="flex flex-row py-2">
 		<a
 			href={resolve('/(app)/profile')}
-			onclick={() => (navbar.open = false)}
+			onclick={() => (openNav = false)}
 			rel="noopener noreferrer"
 			class="group flex w-full flex-row items-center gap-2 rounded-2xl border font-mono
 				{isActive('/(app)/profile') ? 'border-gray-400' : 'border-transparent'}"

@@ -19,6 +19,7 @@ export default defineConfig({
 			adapter: adapter(),
 			preprocess: [mdsvex({ extensions: ['.svx', '.md'] })],
 			extensions: ['.svelte', '.svx', '.md'],
+			csp: { mode: 'auto' },
 		}),
 		paraglideVitePlugin({
 			project: './project.inlang',
@@ -26,14 +27,11 @@ export default defineConfig({
 			emitTsDeclarations: true,
 		}),
 	],
+
 	define: {
 		__BUILD_TIME__: JSON.stringify(new Date().toString()),
 	},
 	server: {
 		allowedHosts: ['.share.zrok.io'],
-	},
-	build: {
-		minify: false,
-		sourcemap: true,
 	},
 });

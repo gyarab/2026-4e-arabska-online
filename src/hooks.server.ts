@@ -1,22 +1,37 @@
 import { building } from '$app/env';
 import { m } from '$lib/paraglide/messages';
-import { getTextDirection } from '$lib/paraglide/runtime';
 import { paraglideMiddleware } from '$lib/paraglide/server';
 import { getAuth, getAuthOrigin, getUser } from '$lib/server/auth';
 import { redirect } from '@sveltejs/kit';
 import { sequence, type Handle } from '@sveltejs/kit/hooks';
 import { svelteKitHandler } from 'better-auth/svelte-kit';
 
+const securityHeaders = {
+	'X-Content-Type-Options': 'nosniff',
+	'X-Frame-Options': 'DENY',
+	'Cross-Origin-Opener-Policy': 'same-origin',
+	'Cross-Origin-Resource-Policy': 'same-origin',
+	'Permissions-Policy': 'camera=(), microphone=()',
+	'Referrer-Policy': 'same-origin',
+	'Cache-Control': 'private, no-store',
+};
+
+const handleSecurity: Handle = async ({ event, resolve }) => {
+	const response = await resolve(event);
+
+	for (const [header, value] of Object.entries(securityHeaders))
+		response.headers.set(header, value);
+
+	response.headers.set('Strict-Transport-Security', 'max-age=3600');
+
+	return response;
+};
+
 const handleParaglide: Handle = ({ event, resolve }) =>
 	paraglideMiddleware(event.request, ({ request, locale }) => {
 		return resolve(
 			{ ...event, request },
-			{
-				transformPageChunk: ({ html }) =>
-					html
-						.replace('%paraglide.lang%', locale)
-						.replace('%paraglide.dir%', getTextDirection(locale)),
-			},
+			{ transformPageChunk: ({ html }) => html.replace('%paraglide.lang%', locale) },
 		);
 	});
 
@@ -51,12 +66,7 @@ const handlePortal: Handle = async ({ event, resolve }) => {
 	else if (authRoute) response = new Response(m.loginNotConfigured(), { status: 500 });
 	else response = await resolve(event);
 
-	response.headers.set('Cache-Control', 'private, no-store');
-	response.headers.set('X-Content-Type-Options', 'nosniff');
-	response.headers.set('Referrer-Policy', 'same-origin');
-	response.headers.set('X-Frame-Options', 'DENY');
-
 	return response;
 };
 
-export const handle: Handle = sequence(handlePortal, handleParaglide);
+export const handle: Handle = sequence(handleSecurity, handlePortal, handleParaglide);

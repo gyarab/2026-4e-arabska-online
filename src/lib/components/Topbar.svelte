@@ -1,14 +1,13 @@
 <script lang="ts">
-	import { navbar } from '$lib/navbar.svelte';
 	import HoverIcon from './HoverIcon.svelte';
+
+	let { openNav = $bindable() }: { openNav?: boolean } = $props();
 </script>
 
-<header class="topbar {navbar.open ? 'navspace' : ''}">
+<header class="topbar {openNav ? 'navspace' : ''}">
 	<div class="flex w-full flex-row items-center">
 		<button
-			onclick={() => {
-				navbar.open = !navbar.open;
-			}}
+			onclick={() => (openNav = !openNav)}
 			class="group cursor-pointer pr-4 transition-all xs:mr-6 xs:px-2 md:hidden"
 			aria-label="Toggle navigation"
 		>

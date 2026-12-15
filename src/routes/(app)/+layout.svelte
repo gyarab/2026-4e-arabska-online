@@ -9,14 +9,16 @@
 	import '/src/routes/layout.css';
 
 	let { children, data } = $props();
+	let navbarOpen = $state(false);
 </script>
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<Navbar user={data.user} showAdmin={data.showAdmin} />
-<Topbar />
+<Navbar user={data.user} showAdmin={data.isAdmin} bind:openNav={navbarOpen} />
+<Topbar bind:openNav={navbarOpen} />
+
 <ModeWatcher disableTransitions={false} />
 
 <div class="workspace">
