@@ -27,7 +27,7 @@
 	const links = [
 		{ path: '/(app)', icon: 'home-9', label: m.home() },
 		{ path: '/(app)/news', icon: 'newspaper', label: m.news() },
-		{ path: '/(app)/about', icon: 'information', label: m.about() },
+		{ path: '/(app)/about', icon: 'information', label: m.info() },
 		{ path: '/(app)/profile', icon: null, label: m.profile() },
 	] as const;
 
@@ -56,13 +56,13 @@
 		GA
 	</span>
 
-	<nav class="flex flex-col gap-2">
+	<nav class="flex flex-col gap-1">
 		{#each links as link (link.icon)}
 			{#if link.icon}
 				<a
 					href={resolve(link.path)}
-					class="group items-center rounded px-2 py-1
-					{isActive(link.path) ? 'selected' : 'hover:bg-base-200 dark:hover:bg-base-800'}"
+					class="items-center rounded-lg px-2 py-1.5 hover:bg-slate-400/20
+						{isActive(link.path) ? 'selected' : 'hover:bg-base-200 dark:hover:bg-base-800'}"
 					onclick={() => {
 						navbar.open = false;
 					}}

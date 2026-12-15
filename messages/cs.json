@@ -4,7 +4,7 @@
 	"news_title": "Prestižní student",
 	"school_news": "Školní noviny",
 	"news": "Novinky",
-	"about": "Info",
+	"info": "Info",
 	"home": "Domů",
 	"share": "Sdílet",
 	"read_more": "Číst více",
@@ -18,5 +18,7 @@
 	"profile": "Profil",
 	"news_call": "Podívejte se na nejnovější zprávy!",
 	"profile_call": "Prohlédněte si a upravte svůj profil!",
-	"not_assigned": "Nepřiřazeno"
+	"not_assigned": "Nepřiřazeno",
+	"hi": "Ahoj",
+	"hello": "Dobrý den"
 }

@@ -4,7 +4,7 @@
 	"news_title": "Prestigious Student",
 	"school_news": "School newspaper",
 	"news": "News",
-	"about": "About",
+	"info": "Info",
 	"home": "Home",
 	"share": "Share",
 	"read_more": "Read more",
@@ -18,5 +18,7 @@
 	"profile": "Profile",
 	"news_call": "Check out the latest news!",
 	"profile_call": "See and edit your profile!",
-	"not_assigned": "Not assigned"
+	"not_assigned": "Not assigned",
+	"hi": "Hi",
+	"hello": "Hello"
 }

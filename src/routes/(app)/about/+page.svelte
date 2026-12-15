@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-	<title>{m.about()}</title>
+	<title>{m.info()}</title>
 </svelte:head>
 
 <div class="mx-auto max-w-3xl space-y-8">
