@@ -19,7 +19,18 @@ export default defineConfig({
 			adapter: adapter(),
 			preprocess: [mdsvex({ extensions: ['.svx', '.md'] })],
 			extensions: ['.svelte', '.svx', '.md'],
-			csp: { mode: 'auto' },
+			csp: {
+				mode: 'auto',
+				directives: {
+					'default-src': ['self'],
+					'base-uri': ['self'],
+					'object-src': ['none'],
+					'frame-ancestors': ['none'],
+					'form-action': ['self'],
+					'script-src': ['self'],
+					'script-src-attr': ['none'],
+				},
+			},
 		}),
 		paraglideVitePlugin({
 			project: './project.inlang',
@@ -27,7 +38,6 @@ export default defineConfig({
 			emitTsDeclarations: true,
 		}),
 	],
-
 	define: {
 		__BUILD_TIME__: JSON.stringify(new Date().toString()),
 	},

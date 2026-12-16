@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import HoverIcon from './HoverIcon.svelte';
 
 	let { openNav = $bindable() }: { openNav?: boolean } = $props();
@@ -15,8 +16,7 @@
 		</button>
 
 		<span class="font-mono text-xl xs:text-2xl sm:tracking-wider">
-			<!-- {page.data.topbarTitle ?? 'Gymnazium Arabska'} -->
-			Gymnázium Arabská
+			{page.data.topbarTitle ?? 'Gymnazium Arabská'}
 		</span>
 
 		<div class="grow"></div>

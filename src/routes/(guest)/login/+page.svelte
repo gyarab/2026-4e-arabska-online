@@ -29,7 +29,7 @@
 	</div>
 
 	<section
-		class="z-5 w-full rounded-3xl border border-slate-500 bg-main p-6 shadow-lg max-xs:px-4 md:max-w-2/3 lg:p-8"
+		class="bg-main z-5 w-full rounded-3xl border border-slate-500 p-6 shadow-lg max-xs:px-4 md:max-w-2/3 lg:p-8"
 	>
 		<h1 class="text-center text-2xl font-medium tracking-tight sm:text-3xl">
 			{m.welcome_to()} Arabská Online
@@ -53,7 +53,7 @@
 		{/if}
 	</section>
 
-	<section class="space-x-8 text-blue-400/30 dark:text-blue-500/30 bg-rot">
+	<section class="bg-rot space-x-8 text-blue-400/30 dark:text-blue-500/30">
 		<HoverIcon emoji="chat-smile-3" size="text-2xl" />
 		<HoverIcon emoji="team" size="text-2xl" />
 		<HoverIcon emoji="newspaper" size="text-2xl" />

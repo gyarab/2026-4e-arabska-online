@@ -55,6 +55,7 @@
 <aside
 	class="navbar overflow-y-auto transition-transform duration-350 ease-out
 	{openNav ? '' : 'max-md:-translate-x-80'}"
+	data-sveltekit-replacestate={page.route.id !== '/(app)' ? '' : undefined}
 >
 	<span
 		class="flex w-full justify-center py-4 font-serif text-4xl tracking-wider"
@@ -68,11 +69,9 @@
 			{#if link.icon}
 				<a
 					href={resolve(link.path)}
+					onclick={() => (openNav = false)}
 					class="items-center rounded-lg px-2 py-1.5 hover:bg-slate-400/20
 						{isActive(link.path) ? 'selected' : 'hover:bg-base-200 dark:hover:bg-base-800'}"
-					onclick={() => {
-						openNav = false;
-					}}
 					aria-current={isActive(link.path) ? 'page' : undefined}
 				>
 					<HoverIcon emoji={link.icon} size="text-lg" />

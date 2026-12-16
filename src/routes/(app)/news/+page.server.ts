@@ -1,4 +1,5 @@
 import { isEditor } from '$lib/access';
+import { m } from '$lib/paraglide/messages';
 import { db } from '$lib/server/db';
 import {
 	news_article,
@@ -34,6 +35,7 @@ export const load: PageServerLoad = async ({ locals, parent }) => {
 
 	return {
 		articles,
+		topbarTitle: m.prestigious_student(),
 		isEditor: isEditor(locals.user?.email ?? ''),
 	};
 };
