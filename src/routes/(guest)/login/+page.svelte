@@ -20,7 +20,7 @@
 		class="flex w-full flex-col items-center md:max-w-2/3"
 		transition:fade={{ duration: 300 }}
 	>
-		<div class="ga-logo">GA</div>
+		<span class="ga-logo">GA</span>
 		<h3
 			class="all-center mt-4 h-12 text-center font-mono text-xl tracking-[0.2em] uppercase xs:text-2xl"
 		>
@@ -53,15 +53,15 @@
 		{/if}
 	</section>
 
-	<section class="bg-rot space-x-8 text-blue-400/30 dark:text-blue-500/30">
+	<!-- <section class="bg-rot space-x-8 text-blue-400/30 dark:text-blue-500/30">
 		<HoverIcon emoji="chat-smile-3" size="text-2xl" />
 		<HoverIcon emoji="team" size="text-2xl" />
 		<HoverIcon emoji="newspaper" size="text-2xl" />
-	</section>
+	</section> -->
 
 	<button
 		onclick={toggleMode}
-		class="group border-arab fixed right-5 bottom-4 size-12 cursor-pointer rounded-xl bg-2 px-1"
+		class="group border-arab fixed right-5 bottom-4 size-12 cursor-pointer rounded-xl z-20 bg-2 px-1"
 		aria-label="Toggle dark mode"
 	>
 		<HoverIcon emoji={mode.current === 'dark' ? 'moon' : 'sun'} />
@@ -69,7 +69,7 @@
 
 	<button
 		onclick={changeLocale}
-		class="group border-arab fixed bottom-4 left-5 h-12 w-14
+		class="group border-arab fixed bottom-4 left-5 h-12 w-14 z-20
 			cursor-pointer rounded-xl bg-2 text-lg font-medium uppercase"
 		aria-label="Change language"
 	>

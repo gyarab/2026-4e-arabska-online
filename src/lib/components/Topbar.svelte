@@ -2,7 +2,7 @@
 	import { page } from '$app/state';
 	import HoverIcon from './HoverIcon.svelte';
 
-	let { openNav = $bindable() }: { openNav?: boolean } = $props();
+	let { openNav = $bindable() }: { openNav: boolean } = $props();
 </script>
 
 <header class="topbar {openNav ? 'navspace' : ''}">

@@ -12,8 +12,10 @@
 
 	--surface: light-dark(#fafafa, #161616);
 	--color: light-dark(#111, #eee);
+
 	--accent-surface: light-dark(#ccddff, #334466);
 	--accent-color: light-dark(#2457e5, #9abbff);
+	--primary-color: light-dark(#4070f0, #3040f0);
 
 	--navbar-width: 14rem;
 	--navbar-width-2: calc(var(--navbar-width) + 1rem);
@@ -45,7 +47,10 @@ html {
 	@apply bg-neutral-50/90 dark:bg-neutral-800/90;
 }
 @utility bg-2 {
-	@apply border border-gray-400/10 bg-slate-200/90 backdrop-blur-sm dark:bg-neutral-800/90;
+	@apply border border-gray-400/10 bg-slate-200/80 backdrop-blur-sm dark:bg-slate-800/80;
+}
+@utility bg-blue {
+	@apply border border-blue-400/30 bg-blue-50 dark:bg-blue-950/30 backdrop-blur-md;
 }
 .bg-main {
 	@apply bg-neutral-50/80 text-black dark:bg-neutral-800/80 dark:text-white;
@@ -63,8 +68,7 @@ html {
 }
 
 .navbar {
-	@apply z-80 mx-4 flex w-(--navbar-width) max-w-full flex-col rounded-xl bg-2 px-3 py-2;
-	position: fixed;
+	@apply fixed z-80 mx-4 flex w-(--navbar-width) flex-col rounded-xl bg-blue px-3 py-2;
 	inset-block: var(--m-nav);
 }
 
@@ -77,7 +81,7 @@ html {
 }
 
 .topbar {
-	@apply sticky z-30 m-4 flex h-18 rounded-xl bg-2 p-4 transition-all md:ml-(--navbar-width-3);
+	@apply sticky z-30 m-4 flex h-18 rounded-xl bg-blue p-4 transition-all md:ml-(--navbar-width-3);
 	top: 0;
 	justify-content: space-between;
 	align-items: center;
@@ -86,7 +90,7 @@ html {
 .login-btn {
 	overflow: hidden;
 	white-space: nowrap;
-	/* text-overflow: ellipsis; */
+	text-overflow: ellipsis;
 	text-overflow: '[...]';
 }
 .profile-card {
@@ -94,10 +98,10 @@ html {
 }
 
 .btn-primary {
-	@apply bg-blue-500 px-4 py-1 text-white transition-colors hover:bg-blue-600/90;
-}
-.dark .btn-primary {
-	@apply bg-blue-600 hover:bg-blue-600/90;
+	@apply bg-(--primary-color) px-4 py-1 text-white transition-colors hover:bg-(--primary-hover);
+	&:hover {
+		background-color: color-mix(in srgb, var(--primary-color) 90%, #333);
+	}
 }
 
 .btn-secondary {
@@ -131,14 +135,14 @@ html {
 	display: grid;
 	place-items: center;
 
-	border-radius: 50%;
-	corner-shape: squircle;
-	background: linear-gradient(45deg, #3355dd, #7799ee);
-	color: whitesmoke;
+	@apply rounded-[20%] border border-blue-950 font-medium text-blue-950;
+	/* background: linear-gradient(30deg, #3356f059, #77c0ffee); */
 
 	font-family:
 		'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva,
 		Verdana, sans-serif;
 	font-size: calc(var(--size) * 0.42);
-	font-weight: 500;
+}
+.dark .ga-logo {
+	@apply border-blue-100 text-blue-100;
 }
