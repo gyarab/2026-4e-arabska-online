@@ -84,7 +84,7 @@
 	</nav>
 
 	<div class="grow"></div>
-	<hr class="h-2 opacity-30" />
+	<hr class="my-1 opacity-30" />
 
 	<div class="flex flex-row items-center justify-between px-1">
 		<button
