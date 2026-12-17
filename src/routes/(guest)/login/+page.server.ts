@@ -1,9 +1,8 @@
 import { m } from '$lib/paraglide/messages';
-import { fail, redirect } from '@sveltejs/kit';
-import type { Actions, PageServerLoad } from './$types';
+import { fail, redirect, type Actions, type ServerLoad } from '@sveltejs/kit';
 import { getAuth, isGoogleConfigured } from '$lib/server/auth';
 
-export const load: PageServerLoad = async ({ locals }) => {
+export const load: ServerLoad = async ({ locals }) => {
 	if (locals.user) redirect(303, '/');
 	return { googleConfigured: isGoogleConfigured() };
 };
@@ -21,8 +20,7 @@ export const actions: Actions = {
 					callbackURL: '/',
 					errorCallbackURL: '/login',
 				},
-			})
-			.catch(() => null);
+			});
 
 		if (!result || !result.url) return fail(503, { error: m.loginCouldNotStart() });
 		redirect(303, result.url, { external: ['https://accounts.google.com'] });
