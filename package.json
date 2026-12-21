@@ -29,7 +29,7 @@
 		"@tailwindcss/typography": "^0.5.20",
 		"@tailwindcss/vite": "^4.3.5",
 		"@types/node": "^26.6.12",
-		"auth": "^1.7.30",
+		"auth": "^1.7.31",
 		"better-auth": "1.7.30",
 		"drizzle-kit": "^0.31.11",
 		"drizzle-orm": "^0.45.4",
@@ -42,7 +42,7 @@
 		"prettier": "^3.10.3",
 		"prettier-plugin-svelte": "^4.2.0",
 		"prettier-plugin-tailwindcss": "^0.8.1",
-		"svelte": "^5.61.1",
+		"svelte": "^5.63.0",
 		"svelte-check": "^4.8.1",
 		"tailwindcss": "^4.3.5",
 		"typescript": "6.0.3",
@@ -50,9 +50,10 @@
 		"vite": "^8.4.4"
 	},
 	"dependencies": {
-		"@tiptap/core": "^3.35.2",
-		"@tiptap/extension-bubble-menu": "^3.35.2",
-		"@tiptap/starter-kit": "^3.35.2",
+		"@tiptap/core": "3.35.3",
+		"@tiptap/extension-bubble-menu": "^3.35.3",
+		"@tiptap/pm": "3.35.3",
+		"@tiptap/starter-kit": "3.35.3",
 		"mode-watcher": "^1.1.0",
 		"remixicon": "^4.9.1"
 	}

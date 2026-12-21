@@ -24,5 +24,15 @@
 	"createArticle": "Create Article",
 	"private": "Private",
 	"school": "School",
-	"public": "Public"
+	"public": "Public",
+	"undo": "Undo",
+	"redo": "Redo",
+	"bold": "Bold",
+	"italic": "Italic",
+	"underline": "Underline",
+	"quote": "Quote",
+	"formatting": "Formatting",
+	"style": "Style",
+	"paragraph": "Paragraph",
+	"heading": "Heading"
 }

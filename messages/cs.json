@@ -24,5 +24,15 @@
 	"createArticle": "Vytvořit článek",
 	"private": "Soukromé",
 	"school": "Škola",
-	"public": "Veřejné"
+	"public": "Veřejné",
+	"undo": "Zpět",
+	"redo": "Znovu",
+	"bold": "Tučné",
+	"italic": "Kurzíva",
+	"underline": "Podtržené",
+	"quote": "Citace",
+	"formatting": "Formátování",
+	"style": "Styl",
+	"paragraph": "Odstavec",
+	"heading": "Nadpis"
 }
