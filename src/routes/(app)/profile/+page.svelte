@@ -36,7 +36,7 @@
 				{getInitials(user.name)}
 			</div>
 		{/if}
-		
+
 		<div class="login-btn tracking-wide xs:tracking-wider">
 			<h3 class="group overflow-narrow cursor-pointer text-lg">
 				<HoverIcon emoji="account-box" />

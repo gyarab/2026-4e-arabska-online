@@ -9,7 +9,7 @@
 	<title>dev - {dev}</title>
 </svelte:head>
 
-<div class="profile-card mx-auto p-4 font-mono w-full xs:max-w-sm">
+<div class="profile-card mx-auto w-full p-4 font-mono xs:max-w-sm">
 	<h2 class="text-center text-2xl">
 		<HoverIcon emoji="admin" />
 		Admin page
