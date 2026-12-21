@@ -1,0 +1,45 @@
+name: CD
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+concurrency:
+  group: deploy-${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to VPS
+    runs-on: ubuntu-latest
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+
+    steps:
+      - name: Deploy via SSH
+        env:
+          SSH_PRIVATE: ${{ secrets.SSH_PRIVATE }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          EMAIL: ${{ secrets.EMAIL }}
+          PORT: ${{ secrets.PORT }}
+        run: |
+          trap 'rm -rf ~/.ssh' EXIT
+          umask 077
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+
+          printf '%s\n' "$SSH_PRIVATE" > ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KNOWN_HOSTS >> ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+
+          ssh -T -p "$PORT" \
+            -o StrictHostKeyChecking=yes \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            -i ~/.ssh/id_ed25519 \
+            "$EMAIL" << 'EOF'
+            cd ~/online
+            git fetch origin main
+            git reset --hard origin/main
+            docker compose up -d --build --wait
+          EOF
