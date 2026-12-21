@@ -2,11 +2,11 @@
 	import HoverIcon from '$lib/components/HoverIcon.svelte';
 	import { m } from '$lib/paraglide/messages';
 	import type { NewsVisibility } from '$lib/server/db/news.schema';
-	import type { PageProps } from './$types';
+	// import type { PageProps } from './$types';
 
 	let visibility = $state<NewsVisibility>('private');
 
-	let { data }: PageProps = $props();
+	// let { data }: PageProps = $props();
 </script>
 
 <svelte:head>
@@ -14,15 +14,13 @@
 </svelte:head>
 
 <div class="mx-auto max-w-5xl">
+	<!-- <Editor /> -->
 
 	<form method="POST" action="?/save">
 		<div>
-			<label class="rounded-lg p-1 border border-gray-400/60 ">
+			<label class="rounded-lg border border-gray-400/60 p-1">
 				<span><HoverIcon emoji="share-2" /></span>
-				<select
-					name="visibility"
-					bind:value={visibility}
-				>
+				<select name="visibility" bind:value={visibility}>
 					<option value="private">{m.private()}</option>
 					<option value="school">{m.school()}</option>
 					<option value="public">{m.public()}</option>
