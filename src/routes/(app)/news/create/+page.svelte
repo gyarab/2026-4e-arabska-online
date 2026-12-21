@@ -1,20 +1,18 @@
 <script lang="ts">
 	import HoverIcon from '$lib/components/HoverIcon.svelte';
+	import Tiptap from '$lib/components/ArticleEditor.svelte';
 	import { m } from '$lib/paraglide/messages';
 	import type { NewsVisibility } from '$lib/server/db/news.schema';
-	// import type { PageProps } from './$types';
 
 	let visibility = $state<NewsVisibility>('private');
-
-	// let { data }: PageProps = $props();
 </script>
 
 <svelte:head>
 	<title>{m.createArticle()}</title>
 </svelte:head>
 
-<div class="mx-auto max-w-5xl">
-	<!-- <Editor /> -->
+<div class="mx-auto max-w-5xl space-y-4">
+	<Tiptap />
 
 	<form method="POST" action="?/save">
 		<div>

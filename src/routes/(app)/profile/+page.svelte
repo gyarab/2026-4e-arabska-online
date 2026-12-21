@@ -55,16 +55,12 @@
 	>
 		<header>
 			<HoverIcon emoji="gradution-cap" />
-			<h2 class="text-xl font-semibold">School information</h2>
+			<h2 class="text-xl font-semibold">Other information</h2>
 		</header>
 
 		<hr class="my-4 opacity-60" />
 
 		<div class="tracking-wider">
-			<h3 class="group">
-				<HoverIcon emoji="group" />
-				{m.not_assigned()}
-			</h3>
 			<p class="group opacity-80">
 				<HoverIcon emoji="map-pin-time" />
 				{user.createdAt.toLocaleString()}

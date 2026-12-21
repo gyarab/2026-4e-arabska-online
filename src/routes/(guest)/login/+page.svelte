@@ -49,7 +49,7 @@
 		{/if}
 	</section>
 
-	<!-- <section class="bg-rot space-x-8 text-blue-400/30 dark:text-blue-500/30">
+	<!-- <section class="space-x-8 text-blue-400/30 dark:text-blue-500/30">
 		<HoverIcon emoji="chat-smile-3" size="text-2xl" />
 		<HoverIcon emoji="team" size="text-2xl" />
 		<HoverIcon emoji="newspaper" size="text-2xl" />

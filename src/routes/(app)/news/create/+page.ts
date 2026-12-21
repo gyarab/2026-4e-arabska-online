@@ -3,4 +3,5 @@ import type { PageLoad } from './$types';
 
 export const load: PageLoad = () => ({
 	topbarTitle: m.createArticle(),
+	hideNavbar: true,
 });

@@ -44,10 +44,10 @@ html {
 	@apply bg-neutral-50/90 dark:bg-neutral-800/90;
 }
 @utility bg-2 {
-	@apply border border-gray-400/10 bg-slate-200/80 backdrop-blur-sm dark:bg-slate-800/80;
+	@apply border border-gray-400/10 bg-slate-200/80 backdrop-blur-sm dark:bg-gray-800/80;
 }
 @utility bg-blue {
-	@apply border border-blue-400/30 bg-blue-100/80 backdrop-blur-md dark:bg-blue-950/30;
+	@apply border border-blue-400/20 bg-blue-100/80 backdrop-blur-lg backdrop-brightness-125 dark:bg-blue-950/40;
 }
 .bg-main {
 	@apply bg-neutral-50/80 text-black dark:bg-neutral-800/80 dark:text-white;
@@ -65,24 +65,24 @@ html {
 }
 
 .navbar {
-	@apply fixed z-80 mx-4 flex w-(--navbar-width) flex-col rounded-xl bg-blue px-3 py-2;
+	@apply fixed z-80 mx-4 w-(--navbar-width) rounded-xl bg-blue px-3 py-2;
 	inset-block: var(--m-nav);
 	scrollbar-width: thin;
 }
 
 .workspace {
 	@apply md:ml-(--navbar-width-2);
-	padding-inline: 1rem;
 }
 .navspace {
 	@apply md:ml-(--navbar-width-3);
 }
 
 .topbar {
-	@apply sticky z-30 m-4 flex h-18 rounded-xl bg-blue p-4 transition-all md:ml-(--navbar-width-3);
-	top: 0;
-	justify-content: space-between;
+	@apply sticky top-0 z-30 m-4 flex h-18 rounded-xl bg-blue p-4 transition-all;
 	align-items: center;
+}
+.topbar.with-navbar {
+	@apply md:ml-(--navbar-width-3);
 }
 
 .login-btn {
@@ -109,15 +109,8 @@ html {
 	@apply bg-gray-600/90 hover:bg-gray-600;
 }
 
-.bg-rot {
-	rotate: random(-5deg, 5deg);
-}
-
 .avatar {
 	@apply inline-flex size-8 shrink-0 items-center justify-center rounded-[50%] text-xs font-bold;
-}
-.blue {
-	@apply bg-(--accent-surface) text-(--accent-color);
 }
 
 .brand-logo {
@@ -129,12 +122,9 @@ html {
 .ga-logo {
 	--size: 100px;
 	width: var(--size);
-	aspect-ratio: 1;
-	display: grid;
-	place-items: center;
 	color: whitesmoke;
 	/* background: linear-gradient(30deg, #3356f059, #77c0ffee); */
-	@apply rounded-[25%] font-medium;
+	@apply grid aspect-square place-items-center rounded-[25%] font-medium;
 	@apply bg-linear-to-br from-blue-400 via-blue-500 to-indigo-500;
 
 	font-family:
@@ -143,6 +133,5 @@ html {
 	font-size: calc(var(--size) * 0.42);
 }
 .dark .ga-logo {
-	@apply  from-blue-500 via-blue-600 to-indigo-500;
+	@apply from-blue-500 via-blue-600 to-indigo-500;
 }
-

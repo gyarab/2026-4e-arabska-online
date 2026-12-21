@@ -54,7 +54,7 @@
 
 <aside
 	class="navbar overflow-y-auto transition-transform duration-350 ease-out
-	{openNav ? '' : 'max-md:-translate-x-80'}"
+	{openNav ? '' : 'max-md:-translate-x-80'} {page.data.hideNavbar? 'hidden': 'flex flex-col'}"
 	data-sveltekit-replacestate={page.route.id !== '/(app)' ? '' : undefined}
 >
 	<span
@@ -128,8 +128,12 @@
 			class="group flex w-full flex-row items-center gap-2 rounded-2xl border font-mono
 				{isActive('/(app)/profile') ? 'border-gray-400' : 'border-transparent'}"
 		>
-			<span class="avatar blue">{getInitials(user.name)}</span>
-			<p class="leading-tight font-semibold tracking-wide">{user.name}</p>
+			<span class="avatar bg-(--accent-surface) text-(--accent-color)">
+				{getInitials(user.name)}
+			</span>
+			<p class="leading-tight font-semibold tracking-wide">
+				{user.name}
+			</p>
 		</a>
 	</div>
 </aside>

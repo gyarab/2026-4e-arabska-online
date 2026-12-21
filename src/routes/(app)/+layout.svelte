@@ -16,12 +16,14 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<Navbar user={data.user} showAdmin={data.isAdmin} bind:openNav={navbarOpen} />
+{#if !page.data.hideNavbar}
+	<Navbar user={data.user} showAdmin={data.isAdmin} bind:openNav={navbarOpen} />
+{/if}
 <Topbar bind:openNav={navbarOpen} />
 
 <ModeWatcher disableTransitions={false} />
 
-<div class="workspace">
+<div class='px-4 {!page.data.hideNavbar ? 'workspace' : ''}'>
 	{#key page.url.pathname}
 		<div in:fade={{ duration: 200 }}>
 			{@render children()}
