@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   check:
-    name: Lint, Typecheck, Test & Build
+    name: Lint, Check & Build
     runs-on: ubuntu-latest
 
     steps:
@@ -39,4 +39,6 @@ jobs:
         run: pnpm check
 
       - name: Build project
+        env:
+          DATABASE_URL: postgresql://localhost:5432/ci
         run: pnpm build
