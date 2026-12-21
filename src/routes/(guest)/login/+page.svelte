@@ -3,7 +3,6 @@
 	import { changeLocale, currentLocale } from '$lib/helpers';
 	import { m } from '$lib/paraglide/messages';
 	import { mode, toggleMode } from 'mode-watcher';
-	import { fade } from 'svelte/transition';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -16,25 +15,22 @@
 <div
 	class="all-center gradient flex min-h-dvh flex-col gap-[clamp(2rem,3vw,6rem)] px-[6%] py-20 sm:flex-col lg:px-[10%]"
 >
-	<div
-		class="flex w-full flex-col items-center md:max-w-2/3"
-		transition:fade={{ duration: 300 }}
-	>
-		<span class="ga-logo">GA</span>
-		<h3
-			class="all-center mt-4 h-12 text-center font-mono text-xl tracking-[0.2em] uppercase xs:text-2xl"
-		>
-			Gymnázium Arabská
-		</h3>
-	</div>
-
 	<section
-		class="bg-main z-5 w-full rounded-3xl border border-slate-500 p-6 shadow-lg max-xs:px-4 md:max-w-2/3 lg:p-8"
+		class="z-5 w-fit rounded-3xl border border-slate-500/50 bg-gray-100 p-6 shadow-lg md:max-w-3/5 lg:p-8 dark:bg-gray-800/60"
 	>
-		<h1 class="text-center text-2xl font-medium tracking-tight sm:text-3xl">
+		<div class="all-center flex w-full flex-col">
+			<span class="ga-logo gradient">GA</span>
+			<h3
+				class="all-center font-display mb-6 h-12 text-center sm:text-lg font-medium tracking-widest uppercase opacity-60"
+			>
+				Gymnázium Arabská
+			</h3>
+		</div>
+
+		<h1 class="text-center text-2xl font-medium xs:text-3xl">
 			{m.welcome_to()} Arabská Online
 		</h1>
-		<h4 class="my-4 mb-6 text-center tracking-wider opacity-75 sm:text-lg">
+		<h4 class="my-4 mb-6 sm:mb-8 text-center tracking-wider opacity-75 sm:text-lg">
 			{m.login_intro()}
 		</h4>
 
@@ -42,7 +38,7 @@
 			<form method="POST" action="?/google">
 				<button
 					type="submit"
-					class="btn-primary min-h-10 w-full cursor-pointer rounded-lg font-mono text-lg tracking-tighter"
+					class="btn-primary min-h-12 w-full cursor-pointer rounded-xl text-lg font-semibold tracking-wider"
 				>
 					<HoverIcon emoji="google" size="text-lg xs:p-1 md:text-xl" />
 					<p class="inline">{m.sign_in_with_google()}</p>
@@ -61,7 +57,7 @@
 
 	<button
 		onclick={toggleMode}
-		class="group border-arab fixed right-5 bottom-4 size-12 cursor-pointer rounded-xl z-20 bg-2 px-1"
+		class="group border-arab fixed right-5 bottom-4 z-20 size-12 cursor-pointer rounded-xl bg-2 px-1"
 		aria-label="Toggle dark mode"
 	>
 		<HoverIcon emoji={mode.current === 'dark' ? 'moon' : 'sun'} />
@@ -69,7 +65,7 @@
 
 	<button
 		onclick={changeLocale}
-		class="group border-arab fixed bottom-4 left-5 h-12 w-14 z-20
+		class="group border-arab fixed bottom-4 left-5 z-20 h-12 w-14
 			cursor-pointer rounded-xl bg-2 text-lg font-medium uppercase"
 		aria-label="Change language"
 	>

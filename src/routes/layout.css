@@ -56,7 +56,7 @@ html {
 	@apply bg-linear-to-br from-blue-200/80 via-slate-200/80 to-indigo-200/80;
 }
 .dark .gradient {
-	@apply bg-radial from-blue-900/40 via-slate-950 to-neutral-900;
+	@apply bg-linear-to-br from-blue-950/80 via-slate-900/80 to-indigo-950/80;
 }
 
 :root {
@@ -132,9 +132,10 @@ html {
 	aspect-ratio: 1;
 	display: grid;
 	place-items: center;
-
-	@apply rounded-3xl border-2 border-blue-800 font-medium text-blue-800;
+	color: whitesmoke;
 	/* background: linear-gradient(30deg, #3356f059, #77c0ffee); */
+	@apply rounded-[25%] font-medium;
+	@apply bg-linear-to-br from-blue-400 via-blue-500 to-indigo-500;
 
 	font-family:
 		'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva,
@@ -142,5 +143,6 @@ html {
 	font-size: calc(var(--size) * 0.42);
 }
 .dark .ga-logo {
-	@apply border-blue-500 text-blue-500;
+	@apply  from-blue-500 via-blue-600 to-indigo-500;
 }
+
