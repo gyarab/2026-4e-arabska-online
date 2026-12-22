@@ -1,5 +1,9 @@
 <script lang="ts">
+	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
+	import { toggleTheme } from '$lib/helpers';
+	import { mode } from 'mode-watcher';
 	import HoverIcon from './HoverIcon.svelte';
 
 	let { openNav = $bindable() }: { openNav: boolean } = $props();
@@ -10,10 +14,10 @@
 	<div class="flex w-full flex-row items-center">
 		<button
 			onclick={() => {
-				if (hide) window.history.back();
-				openNav = !openNav;
+				if (page.route.id === '/(app)/news/create') goto(resolve('/(app)/news'));
+				else openNav = !openNav;
 			}}
-			class="group cursor-pointer pr-4 transition-all xs:mr-6 xs:px-2
+			class="group cursor-pointer pe-4 transition-all xs:me-6 xs:px-2
 				{hide ? '' : 'md:hidden'}"
 			aria-label="Toggle navigation"
 		>
@@ -29,5 +33,11 @@
 		</span>
 
 		<div class="grow"></div>
+
+		{#if page.route.id === '/(app)/news/create'}
+			<button onclick={toggleTheme} class="ps-4">
+				<HoverIcon emoji={mode.current === 'dark' ? 'moon' : 'sun'} />
+			</button>
+		{/if}
 	</div>
 </header>

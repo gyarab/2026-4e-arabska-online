@@ -16,7 +16,7 @@
 		icon: string,
 		label: string,
 		run: () => void,
-		pressed?: boolean,
+		pressed: boolean | null,
 		disabled?: boolean,
 	];
 	let tools = $state.raw<Tool[]>([]);
@@ -27,20 +27,8 @@
 		const active = (mark: string) => e.isActive(mark);
 
 		tools = [
-			[
-				'arrow-go-back-line',
-				m.undo(),
-				() => c().undo().run(),
-				undefined,
-				!e.can().undo(),
-			],
-			[
-				'arrow-go-forward-line',
-				m.redo(),
-				() => c().redo().run(),
-				undefined,
-				!e.can().redo(),
-			],
+			['arrow-go-back-line', m.undo(), () => c().undo().run(), null, !e.can().undo()],
+			['arrow-go-forward-line', m.redo(), () => c().redo().run(), null, !e.can().redo()],
 			['bold', m.bold(), () => c().toggleBold().run(), active('bold')],
 			['italic', m.italic(), () => c().toggleItalic().run(), active('italic')],
 			[
@@ -51,7 +39,7 @@
 			],
 			// ['list-unordered', m.list(), () => c.toggleBold().run(), active('underline')],
 			[
-				'double-quotes',
+				'double-quotes-l',
 				m.quote(),
 				() => c().toggleBlockquote().run(),
 				active('blockquote'),
@@ -74,7 +62,7 @@
 			editorProps: {
 				attributes: {
 					role: 'textbox',
-					class: 'prose dark:prose-invert min-h-60 whitespace-pre-wrap ',
+					class: 'prose dark:prose-invert min-h-60 whitespace-pre-wrap outline-none',
 				},
 			},
 			onTransaction: ({ editor }) => refresh(editor),

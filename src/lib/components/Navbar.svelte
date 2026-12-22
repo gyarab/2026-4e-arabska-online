@@ -5,10 +5,10 @@
 	import { changeLocale, currentLocale, getInitials } from '$lib/helpers';
 	import { m } from '$lib/paraglide/messages';
 	import type { AuthUser } from '$lib/types';
-	import { mode, toggleMode } from 'mode-watcher';
-	import { tick } from 'svelte';
+	import { mode } from 'mode-watcher';
 	import { fade } from 'svelte/transition';
 	import HoverIcon from './HoverIcon.svelte';
+	import {toggleTheme} from '$lib/helpers'
 
 	let {
 		user,
@@ -19,17 +19,6 @@
 		showAdmin: boolean;
 		openNav: boolean;
 	} = $props();
-
-	function toggleTheme() {
-		if (!document.startViewTransition) {
-			toggleMode();
-			return;
-		}
-		document.startViewTransition(async () => {
-			toggleMode();
-			await tick();
-		});
-	}
 
 	const links = [
 		{ path: '/(app)', icon: 'home-9', label: m.home() },
@@ -54,7 +43,9 @@
 
 <aside
 	class="navbar overflow-y-auto transition-transform duration-350 ease-out
-	{openNav ? '' : 'max-md:-translate-x-80'} {page.data.hideNavbar? 'hidden': 'flex flex-col'}"
+	{openNav ? '' : 'max-md:-translate-x-80'} {page.data.hideNavbar
+		? 'hidden'
+		: 'flex flex-col'}"
 	data-sveltekit-replacestate={page.route.id !== '/(app)' ? '' : undefined}
 >
 	<span

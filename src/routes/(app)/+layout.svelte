@@ -10,20 +10,21 @@
 
 	let { children, data } = $props();
 	let navbarOpen = $state(false);
+	let hideNavbar = $derived(page.data.hideNavbar === true);
 </script>
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-{#if !page.data.hideNavbar}
+{#if !hideNavbar}
 	<Navbar user={data.user} showAdmin={data.isAdmin} bind:openNav={navbarOpen} />
 {/if}
 <Topbar bind:openNav={navbarOpen} />
 
 <ModeWatcher disableTransitions={false} />
 
-<div class='px-4 {!page.data.hideNavbar ? 'workspace' : ''}'>
+<div class="px-4 {!page.data.hideNavbar ? 'workspace' : ''}">
 	{#key page.url.pathname}
 		<div in:fade={{ duration: 200 }}>
 			{@render children()}
