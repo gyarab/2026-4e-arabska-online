@@ -73,21 +73,17 @@ html {
 .workspace {
 	@apply md:ml-(--navbar-width-2);
 }
-.navspace {
+.navspace,
+.topbar.with-navbar {
 	@apply md:ml-(--navbar-width-3);
 }
-
 .topbar {
 	@apply sticky top-0 z-30 m-4 flex h-18 rounded-xl bg-blue p-4 transition-all;
 	align-items: center;
 }
-.topbar.with-navbar {
-	@apply md:ml-(--navbar-width-3);
-}
 
 .login-btn {
-	overflow: hidden;
-	white-space: nowrap;
+	@apply overflow-hidden whitespace-nowrap;
 	text-overflow: ellipsis;
 	text-overflow: '[...]';
 }

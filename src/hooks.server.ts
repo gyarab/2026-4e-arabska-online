@@ -22,7 +22,7 @@ const handleSecurity: Handle = async ({ event, resolve }) => {
 	for (const [header, value] of Object.entries(securityHeaders))
 		response.headers.set(header, value);
 
-	response.headers.set('Strict-Transport-Security', 'max-age=2592000');
+	response.headers.set('Strict-Transport-Security', 'max-age=15768000');
 
 	return response;
 };

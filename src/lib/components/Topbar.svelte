@@ -35,7 +35,7 @@
 		<div class="grow"></div>
 
 		{#if page.route.id === '/(app)/news/create'}
-			<button onclick={toggleTheme} class="ps-4">
+			<button onclick={toggleTheme} class="group cursor-pointer ps-4 xs:px-2">
 				<HoverIcon emoji={mode.current === 'dark' ? 'moon' : 'sun'} />
 			</button>
 		{/if}

@@ -19,7 +19,13 @@
 
 			<div class="grow"></div>
 
-			<a href={resolve('/(app)/news/create')}><HoverIcon emoji="add" /></a>
+			<a
+				href={resolve('/(app)/news/create')}
+				class="all-center gap-1 rounded-lg border px-2 py-1"
+			>
+				{m.createArticle()}
+				<HoverIcon emoji="add" />
+			</a>
 		</div>
 	</div>
 
