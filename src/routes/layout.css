@@ -6,6 +6,9 @@
 @theme {
 	--breakpoint-xs: 30rem; /* 480px */
 	--breakpoint-md: 50rem; /* 800px */
+	--blur-2xs: 2px;
+	--blur-3xs: 1px;
+	--blur-4xs: 0.5px;
 
 	--surface: light-dark(#fafafa, #161616);
 	--color: light-dark(#111, #eee);
@@ -44,10 +47,10 @@ html {
 	@apply bg-neutral-50/90 dark:bg-neutral-800/90;
 }
 @utility bg-2 {
-	@apply border border-gray-400/10 bg-slate-200/80 backdrop-blur-sm dark:bg-gray-800/80;
+	@apply border border-gray-400/10 bg-slate-200/80 backdrop-blur-sm dark:bg-neutral-800/80;
 }
 @utility bg-blue {
-	@apply border border-blue-400/20 bg-blue-100/80 backdrop-blur-lg backdrop-brightness-125 dark:bg-blue-950/40;
+	@apply border border-blue-100 bg-blue-100/70 backdrop-blur-lg dark:border-gray-700 dark:bg-slate-800/60;
 }
 .bg-main {
 	@apply bg-neutral-50/80 text-black dark:bg-neutral-800/80 dark:text-white;

@@ -1,12 +1,16 @@
 <script lang="ts">
 	import { m } from '$lib/paraglide/messages';
+	import type { NewsRevision } from '$lib/server/db/news.schema';
 	import { Editor } from '@tiptap/core';
 	import StarterKit from '@tiptap/starter-kit';
 	import { onMount } from 'svelte';
 
+	let { revision }: { revision: NewsRevision | null } = $props();
+
 	let element = $state<HTMLDivElement>();
 	let editor = $state.raw<Editor>();
-	let html = $state('<p>Hello world!</p>');
+	let content = $derived(revision?.content ?? '<p>Hello world!</p>');
+	let title: HTMLTextAreaElement;
 
 	const levels = [1, 2, 3] as const;
 	let level = $state(0);
@@ -50,7 +54,7 @@
 	onMount(() => {
 		const instance = new Editor({
 			element: element,
-			content: html,
+			content: content,
 			injectCSS: false,
 			extensions: [
 				StarterKit.configure({
@@ -67,7 +71,7 @@
 			},
 			onTransaction: ({ editor }) => refresh(editor),
 			onUpdate: ({ editor }) => {
-				html = editor.isEmpty ? '' : editor.getHTML();
+				content = editor.isEmpty ? '' : editor.getHTML();
 			},
 		});
 		editor = instance;
@@ -76,9 +80,9 @@
 	});
 </script>
 
-<input type="hidden" name="content" value={html} />
+<input type="hidden" name="content" value={content} />
 
-<div class="rounded-lg border border-slate-400 bg-white dark:bg-neutral-900">
+<div class="rounded-lg border border-slate-400 bg-white dark:bg-gray-800/80">
 	<div
 		class="flex flex-wrap items-center gap-1 rounded-t-xl border-b border-slate-400 bg-slate-50 p-2 text-slate-700 dark:bg-neutral-800 dark:text-slate-200"
 		role="group"
@@ -115,5 +119,29 @@
 		{/each}
 	</div>
 
-	<div class="editor p-2" bind:this={element}></div>
+	<div class="paper mx-auto flex shrink-0 grow basis-auto flex-col">
+		<textarea
+			bind:this={title}
+			aria-label={m.news()}
+			value={revision?.title ?? ''}
+			rows="1"
+			maxlength="150"
+			required
+			class="block w-full resize-none border-0 border-b-gray-400 py-6 outline-none"></textarea>
+
+		<hr />
+
+		<div class="editor p-2" bind:this={element}></div>
+	</div>
 </div>
+
+<style>
+	.paper {
+		width: min(100% - 12cqw, 50rem);
+		padding-block: clamp(2rem, 5cqw, 3rem);
+	}
+	.paper textarea {
+		field-sizing: content;
+		font: 800 clamp(1.5rem, 4cqw, 2.5rem) var(--font-serif);
+	}
+</style>

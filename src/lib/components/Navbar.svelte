@@ -34,9 +34,9 @@
 
 {#if openNav}
 	<button
-		transition:fade={{ duration: 100 }}
+		transition:fade={{ duration: 200 }}
 		onclick={() => (openNav = false)}
-		class="fixed inset-0 z-80 bg-black/40"
+		class="fixed inset-0 z-80 bg-black/30 backdrop-blur-4xs"
 		aria-label="Close navigation"
 	></button>
 {/if}
