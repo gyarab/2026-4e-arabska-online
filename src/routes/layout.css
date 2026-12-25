@@ -22,6 +22,17 @@
 	--navbar-width-3: calc(var(--navbar-width) + 2rem);
 }
 
+select,
+::picker(select) {
+	appearance: base-select;
+}
+select {
+	@apply px-1 *:p-1 *:pe-2;
+}
+::picker(select) {
+	@apply rounded-lg border border-gray-400/50;
+}
+
 html {
 	@apply bg-(--surface) transition-colors duration-300;
 	color: var(--color);
@@ -100,7 +111,6 @@ html {
 		background-color: color-mix(in srgb, var(--primary-color) 90%, #333);
 	}
 }
-
 .btn-secondary {
 	@apply bg-gray-300 px-4 py-1 hover:bg-gray-200;
 }
@@ -112,20 +122,11 @@ html {
 	@apply inline-flex size-8 shrink-0 items-center justify-center rounded-[50%] text-xs font-bold;
 }
 
-.brand-logo {
-	@apply flex items-center justify-center font-medium;
-	color: whitesmoke;
-	background: linear-gradient(45deg, #3355dd, #7799ee);
-}
-
 .ga-logo {
 	--size: 100px;
-	width: var(--size);
 	color: whitesmoke;
-	/* background: linear-gradient(30deg, #3356f059, #77c0ffee); */
-	@apply grid aspect-square place-items-center rounded-[25%] font-medium;
+	@apply grid aspect-square place-items-center rounded-[25%] font-medium w-(--size);
 	@apply bg-linear-to-br from-blue-400 via-blue-500 to-indigo-500;
-
 	font-family:
 		'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva,
 		Verdana, sans-serif;

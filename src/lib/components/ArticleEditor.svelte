@@ -12,7 +12,7 @@
 	let content = $derived(revision?.content ?? '<p>Hello world!</p>');
 	let title: HTMLTextAreaElement;
 
-	const levels = [1, 2, 3] as const;
+	const levels = [2, 3] as const;
 	let level = $state(0);
 	const validLink = (url: string) => /^https?:\/\//i.test(url) && URL.canParse(url);
 
@@ -28,25 +28,31 @@
 	function refresh(e: Editor) {
 		level = e.getAttributes('heading').level ?? 0;
 		const c = () => e.chain().focus();
-		const active = (mark: string) => e.isActive(mark);
+		const isOn = (mark: string) => e.isActive(mark);
 
 		tools = [
 			['arrow-go-back-line', m.undo(), () => c().undo().run(), null, !e.can().undo()],
 			['arrow-go-forward-line', m.redo(), () => c().redo().run(), null, !e.can().redo()],
-			['bold', m.bold(), () => c().toggleBold().run(), active('bold')],
-			['italic', m.italic(), () => c().toggleItalic().run(), active('italic')],
+			['bold', m.bold(), () => c().toggleBold().run(), isOn('bold')],
+			['italic', m.italic(), () => c().toggleItalic().run(), isOn('italic')],
+			['underline', m.underline(), () => c().toggleUnderline().run(), isOn('underline')],
 			[
-				'underline',
-				m.underline(),
-				() => c().toggleUnderline().run(),
-				active('underline'),
+				'list-unordered',
+				'Bullet List',
+				() => c().toggleBulletList().run(),
+				isOn('bulletList'),
 			],
-			// ['list-unordered', m.list(), () => c.toggleBold().run(), active('underline')],
+			[
+				'list-ordered',
+				'Numbered list',
+				() => c().toggleOrderedList().run(),
+				isOn('orderedList'),
+			],
 			[
 				'double-quotes-l',
 				m.quote(),
 				() => c().toggleBlockquote().run(),
-				active('blockquote'),
+				isOn('blockquote'),
 			],
 		];
 	}
@@ -58,7 +64,6 @@
 			injectCSS: false,
 			extensions: [
 				StarterKit.configure({
-					heading: { levels: [1, 2, 3] },
 					trailingNode: false,
 					link: { openOnClick: false, defaultProtocol: 'https', isAllowedUri: validLink },
 				}),
@@ -84,13 +89,13 @@
 
 <div class="rounded-lg border border-slate-400 bg-white dark:bg-gray-800/80">
 	<div
-		class="flex flex-wrap items-center gap-1 rounded-t-xl border-b border-slate-400 bg-slate-50 p-2 text-slate-700 dark:bg-neutral-800 dark:text-slate-200"
+		class="flex flex-wrap items-center gap-1 rounded-t-lg border-b border-slate-400 bg-slate-50 p-2 text-slate-700 dark:bg-neutral-800 dark:text-slate-200"
 		role="group"
 		aria-label={m.formatting()}
 	>
 		<select
 			name="heading-style"
-			class="mx-1 rounded-md bg-transparent p-1 text-sm font-medium"
+			class="mx-1 rounded-md bg-transparent p-1 text-sm font-medium min-w-24"
 			aria-label={m.style()}
 			value={level}
 			onchange={(e) => {
@@ -124,10 +129,10 @@
 			bind:this={title}
 			aria-label={m.news()}
 			value={revision?.title ?? ''}
-			rows="1"
 			maxlength="150"
 			required
-			class="block w-full resize-none border-0 border-b-gray-400 py-6 outline-none"></textarea>
+			placeholder={m.title()}
+			class="block w-full resize-none border-0 border-b-gray-400 py-4 outline-none"></textarea>
 
 		<hr />
 
@@ -142,6 +147,6 @@
 	}
 	.paper textarea {
 		field-sizing: content;
-		font: 800 clamp(1.5rem, 4cqw, 2.5rem) var(--font-serif);
+		font: 800 clamp(2.5rem, 6cqw, 3.5rem) var(--font-serif);
 	}
 </style>
