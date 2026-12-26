@@ -13,7 +13,7 @@
 </svelte:head>
 
 <div
-	class="all-center gradient flex min-h-dvh flex-col gap-[clamp(2rem,3vw,6rem)] px-[6%] py-20 sm:flex-col lg:px-[10%]"
+	class="all-center gradient flex min-h-dvh flex-col px-[6%] py-20 sm:flex-col lg:px-[10%]"
 >
 	<section
 		class="z-5 w-fit rounded-3xl border border-slate-500/50 bg-gray-100 p-6 shadow-lg md:max-w-3/5 lg:p-8 dark:bg-gray-800/60"
@@ -21,7 +21,7 @@
 		<div class="all-center flex w-full flex-col">
 			<span class="ga-logo gradient">GA</span>
 			<h3
-				class="all-center font-display mb-6 h-12 text-center sm:text-lg font-medium tracking-widest uppercase opacity-60"
+				class="all-center font-display mb-6 h-12 text-center font-medium tracking-widest uppercase opacity-60 sm:text-lg"
 			>
 				Gymnázium Arabská
 			</h3>
@@ -30,7 +30,7 @@
 		<h1 class="text-center text-2xl font-medium xs:text-3xl">
 			{m.welcome_to()} Arabská Online
 		</h1>
-		<h4 class="my-4 mb-6 sm:mb-8 text-center tracking-wider opacity-75 sm:text-lg">
+		<h4 class="my-4 mb-6 text-center tracking-wider opacity-75 sm:mb-8 sm:text-lg">
 			{m.login_intro()}
 		</h4>
 

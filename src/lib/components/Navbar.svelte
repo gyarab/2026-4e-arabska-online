@@ -2,13 +2,12 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { changeLocale, currentLocale, getInitials } from '$lib/helpers';
+	import { changeLocale, currentLocale, getInitials, toggleTheme } from '$lib/helpers';
 	import { m } from '$lib/paraglide/messages';
 	import type { AuthUser } from '$lib/types';
 	import { mode } from 'mode-watcher';
 	import { fade } from 'svelte/transition';
 	import HoverIcon from './HoverIcon.svelte';
-	import {toggleTheme} from '$lib/helpers'
 
 	let {
 		user,

@@ -28,6 +28,6 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 
 	return {
 		article,
-		revision: draft ?? published,
+		revision: draft ?? published ?? null,
 	};
 };

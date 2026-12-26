@@ -1,11 +1,26 @@
 <script lang="ts">
 	import { m } from '$lib/paraglide/messages';
-	import type { NewsRevision } from '$lib/server/db/news.schema';
+	import type {
+		NewsArticle,
+		NewsRevision,
+		NewsVisibility,
+	} from '$lib/server/db/news.schema';
 	import { Editor } from '@tiptap/core';
 	import StarterKit from '@tiptap/starter-kit';
 	import { onMount } from 'svelte';
+	import { slide } from 'svelte/transition';
+	import HoverIcon from './HoverIcon.svelte';
 
-	let { revision }: { revision: NewsRevision | null } = $props();
+	let {
+		article,
+		revision,
+	}: {
+		article: NewsArticle | null;
+		revision: NewsRevision | null;
+	} = $props();
+
+	let visibility = $state<NewsVisibility>('private');
+	let slug = $derived(article?.slug ?? '');
 
 	let element = $state<HTMLDivElement>();
 	let editor = $state.raw<Editor>();
@@ -87,58 +102,96 @@
 
 <input type="hidden" name="content" value={content} />
 
-<div class="rounded-lg border border-slate-400 bg-white dark:bg-gray-800/80">
-	<div
-		class="flex flex-wrap items-center gap-1 rounded-t-lg border-b border-slate-400 bg-slate-50 p-2 text-slate-700 dark:bg-neutral-800 dark:text-slate-200"
-		role="group"
-		aria-label={m.formatting()}
-	>
-		<select
-			name="heading-style"
-			class="mx-1 rounded-md bg-transparent p-1 text-sm font-medium min-w-24"
-			aria-label={m.style()}
-			value={level}
-			onchange={(e) => {
-				const n = levels.find((n) => n === Number(e.currentTarget.value));
-				const c = editor?.chain().focus();
-				if (n) c?.setHeading({ level: n }).run();
-				else c?.setParagraph().run();
-			}}
+<form method="POST" action="?/save" class="flex flex-col gap-4 max-md:pb-8 md:flex-row">
+	<div class="w-full rounded-lg border border-slate-400 bg-white dark:bg-gray-800/80">
+		<div
+			class="flex flex-wrap items-center gap-1 rounded-t-lg border-b border-slate-400 bg-slate-50 p-2 text-slate-700 dark:bg-neutral-800 dark:text-slate-200"
+			role="group"
+			aria-label={m.formatting()}
 		>
-			<option value={0}>{m.paragraph()}</option>
-			{#each levels as n (n)}
-				<option value={n}>{m.heading()} {n}</option>
-			{/each}
-		</select>
-
-		{#each tools as [icon, label, run, pressed, disabled] (icon)}
-			<button
-				class="size-8 cursor-pointer rounded-md hover:bg-slate-400/20 disabled:opacity-40 aria-pressed:bg-(--accent-surface)"
-				title={label}
-				aria-pressed={pressed}
-				{disabled}
-				onclick={run}
+			<select
+				name="heading-style"
+				class="mx-1 min-w-24 rounded-md bg-transparent p-1 text-sm font-medium"
+				aria-label={m.style()}
+				value={level}
+				onchange={(e) => {
+					const n = levels.find((n) => n === Number(e.currentTarget.value));
+					const c = editor?.chain().focus();
+					if (n) c?.setHeading({ level: n }).run();
+					else c?.setParagraph().run();
+				}}
 			>
-				<i class="ri-{icon}"></i>
-			</button>
-		{/each}
+				<option value={0}>{m.paragraph()}</option>
+				{#each levels as n (n)}
+					<option value={n}>{m.heading()} {n}</option>
+				{/each}
+			</select>
+
+			{#each tools as [icon, label, run, pressed, disabled] (icon)}
+				<button
+					type="button"
+					class="size-8 cursor-pointer rounded-md hover:bg-slate-400/20 disabled:opacity-40 aria-pressed:bg-(--accent-surface)"
+					title={label}
+					aria-pressed={pressed}
+					{disabled}
+					onclick={run}
+				>
+					<i class="ri-{icon}"></i>
+				</button>
+			{/each}
+		</div>
+
+		<div class="paper mx-auto flex shrink-0 grow basis-auto flex-col">
+			<textarea
+				bind:this={title}
+				aria-label={m.news()}
+				value={revision?.title ?? ''}
+				maxlength="150"
+				required
+				placeholder={m.title()}
+				class="block w-full resize-none border-0 border-b-gray-400 py-4 outline-none"></textarea>
+
+			<hr />
+
+			<div class="editor p-2" bind:this={element}></div>
+		</div>
 	</div>
 
-	<div class="paper mx-auto flex shrink-0 grow basis-auto flex-col">
-		<textarea
-			bind:this={title}
-			aria-label={m.news()}
-			value={revision?.title ?? ''}
-			maxlength="150"
-			required
-			placeholder={m.title()}
-			class="block w-full resize-none border-0 border-b-gray-400 py-4 outline-none"></textarea>
+	<div
+		class="flex min-w-64 shrink-0 flex-col gap-2 rounded-lg border border-slate-400 bg-white p-2 transition-all lg:min-w-80 dark:bg-gray-800/80"
+		in:slide|global={{ axis: 'x' }}
+	>
+		<label
+			class="grid cursor-text grid-cols-4 rounded-lg border border-gray-400/60 p-1.5"
+		>
+			<em>Slug</em>
+			<input
+				type="text"
+				name="slug"
+				bind:value={slug}
+				placeholder="test-noviny-2612"
+				class="col-span-3"
+				maxlength="40"
+				required
+			/>
+		</label>
 
-		<hr />
+		<label
+			class="flex cursor-pointer items-center justify-between rounded-lg border border-gray-400/60 p-1"
+		>
+			<span>
+				<HoverIcon emoji="share-2" />
+				<em>Visibility</em>
+			</span>
 
-		<div class="editor p-2" bind:this={element}></div>
+			<select name="visibility" bind:value={visibility}>
+				<option value="private">{m.private()}</option>
+				<option value="school">{m.school()}</option>
+				<option value="public">{m.public()}</option>
+			</select>
+		</label>
 	</div>
-</div>
+</form>
 
 <style>
 	.paper {
@@ -148,5 +201,8 @@
 	.paper textarea {
 		field-sizing: content;
 		font: 800 clamp(2.5rem, 6cqw, 3.5rem) var(--font-serif);
+	}
+	select::picker(select) {
+		position-area: block-end span-inline-start;
 	}
 </style>
