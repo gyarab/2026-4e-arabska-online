@@ -23,14 +23,14 @@
 	-->
 
 	<section
-		class="bg-main profile-card flex flex-col p-4 xs:flex-row xs:gap-4 sm:p-6"
+		class="bg-1 profile-card flex flex-col p-4 xs:flex-row xs:gap-4 sm:p-6"
 		in:fade|global={{ duration: 300 }}
 	>
 		{#if user.image}
 			<img src={user.image} alt={user.name} />
 		{:else}
 			<div
-				class="all-center size-14 rounded-full border-4 border-white bg-blue-100/95
+				class="all-center size-14 rounded-full border-4 border-white bg-blue-100/90
 				text-2xl font-semibold text-blue-700 max-xs:ms-auto max-xs:-mb-2"
 			>
 				{getInitials(user.name)}
@@ -50,7 +50,7 @@
 	</section>
 
 	<section
-		class="bg-main profile-card flex flex-col p-4 sm:px-6"
+		class="bg-1 profile-card flex flex-col p-4 sm:px-6"
 		in:fade|global={{ duration: 500 }}
 	>
 		<header>
@@ -72,7 +72,7 @@
 		<form method="POST" action="/logout">
 			<button
 				class="group flex items-center gap-2 rounded-lg border
-					bg-1 px-3 py-1 text-red-600 backdrop-blur-xs hover:text-red-500"
+					bg-1 px-3 py-1 text-red-600 backdrop-blur-sm hover:text-red-500"
 				aria-label={m.log_out()}
 			>
 				Log out

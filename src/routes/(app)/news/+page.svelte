@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import HoverIcon from '$lib/components/HoverIcon.svelte';
-	import NewsArticle from '$lib/components/NewsArticle.svelte';
+	import ArticleCard from '$lib/components/ArticleCard.svelte';
 	import { m } from '$lib/paraglide/messages';
 	import type { PageProps } from './$types';
 
@@ -34,9 +34,9 @@
 
 <div class="news all-center">
 	{#each data.articles as article (article.slug)}
-		<NewsArticle {article} isEditor={data.isEditor} />
+		<ArticleCard {article} isEditor={data.isEditor} />
 	{:else}
-		<p class="w-full max-w-lg rounded-xl border border-slate-400/50 p-4 text-center">
+		<p class="w-full max-w-xl rounded-xl border border-slate-400/50 p-4 text-center bg-1">
 			No published news yet.
 		</p>
 	{/each}

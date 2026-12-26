@@ -17,7 +17,7 @@
 	<title>{m.home()}</title>
 </svelte:head>
 
-<div>
+<div class="max-w-5xl mx-auto">
 	<div class="mb-4 px-2 text-2xl font-semibold">
 		{data.user.role === 'staff' ? m.hello() : m.hi()}
 		{data.user.name.split(' ', 1)}!
@@ -25,7 +25,7 @@
 
 	{#each links as link, i (link.label)}
 		<section
-			class="bg-main mb-4 rounded-2xl border border-stone-400/20 p-4 shadow-xl sm:p-6"
+			class="bg-1 mb-4 rounded-2xl border border-stone-400/20 p-4 shadow-xl sm:p-6"
 			in:fade|global={{ duration: 200, delay: i * 100 }}
 		>
 			<div class="flex flex-col justify-between gap-2 tracking-wide xs:flex-row">

@@ -42,9 +42,8 @@
 
 <aside
 	class="navbar overflow-y-auto transition-transform duration-350 ease-out
-	{openNav ? '' : 'max-md:-translate-x-80'} {page.data.hideNavbar
-		? 'hidden'
-		: 'flex flex-col'}"
+		{openNav ? '' : 'max-md:-translate-x-80'}
+		{page.data.hideNavbar ? '-translate-x-80' : 'flex flex-col'}"
 	data-sveltekit-replacestate={page.route.id !== '/(app)' ? '' : undefined}
 >
 	<span

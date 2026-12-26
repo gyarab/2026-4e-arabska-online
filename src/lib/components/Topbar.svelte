@@ -28,13 +28,12 @@
 			{/if}
 		</button>
 
-		<span class="font-mono text-xl xs:text-2xl sm:tracking-wider">
+		<span class="font-mono text-xl xs:text-2xl sm:tracking-wider xl:mx-auto">
 			{page.data.topbarTitle ?? 'Gymnazium Arabská'}
 		</span>
 
-		<div class="grow"></div>
-
 		{#if page.route.id === '/(app)/news/create'}
+			<div class="grow"></div>
 			<button onclick={toggleTheme} class="group cursor-pointer ps-4 xs:px-2">
 				<HoverIcon emoji={mode.current === 'dark' ? 'moon' : 'sun'} />
 			</button>

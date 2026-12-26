@@ -7,7 +7,7 @@
 </svelte:head>
 
 <div class="mx-auto max-w-3xl space-y-8">
-	<section class="space-y-4 rounded-2xl bg-2 p-4">
+	<section class="space-y-4 rounded-2xl bg-2 p-4 shadow-sm">
 		<h1 class="font-display text-3xl font-semibold">O projektu</h1>
 		<!-- <span>{loremIpsum}</span> -->
 		<p class="font-mono leading-relaxed opacity-85 max-xs:tracking-tight">

@@ -55,16 +55,13 @@ html {
 }
 
 @utility bg-1 {
-	@apply bg-neutral-50/90 dark:bg-neutral-800/90;
+	@apply bg-neutral-50/80 dark:bg-neutral-800/80;
 }
 @utility bg-2 {
 	@apply border border-gray-400/10 bg-slate-200/80 backdrop-blur-sm dark:bg-neutral-800/80;
 }
 @utility bg-blue {
 	@apply border border-blue-100 bg-blue-100/70 backdrop-blur-lg dark:border-gray-700 dark:bg-slate-800/60;
-}
-.bg-main {
-	@apply bg-neutral-50/80 text-black dark:bg-neutral-800/80 dark:text-white;
 }
 .gradient {
 	@apply bg-linear-to-br from-blue-200/80 via-slate-200/80 to-indigo-200/80;
@@ -119,13 +116,13 @@ html {
 }
 
 .avatar {
-	@apply inline-flex size-8 shrink-0 items-center justify-center rounded-[50%] text-xs font-bold;
+	@apply inline-flex size-8 shrink-0 items-center justify-center rounded-[50%] text-sm font-bold;
 }
 
 .ga-logo {
 	--size: 100px;
 	color: whitesmoke;
-	@apply grid aspect-square place-items-center rounded-[25%] font-medium w-(--size);
+	@apply grid aspect-square w-(--size) place-items-center rounded-[25%] font-medium;
 	@apply bg-linear-to-br from-blue-400 via-blue-500 to-indigo-500;
 	font-family:
 		'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva,
