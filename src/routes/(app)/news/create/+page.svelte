@@ -1,10 +1,10 @@
 <script lang="ts">
 	import ArticleEditor from '$lib/components/ArticleEditor.svelte';
-	import { m } from '$lib/paraglide/messages';
+	import { s } from '$lib/strings';
 </script>
 
 <svelte:head>
-	<title>{m.createArticle()}</title>
+	<title>{s.createArticle}</title>
 </svelte:head>
 
 <ArticleEditor article={null} revision={null} />

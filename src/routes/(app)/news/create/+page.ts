@@ -1,7 +1,7 @@
-import { m } from '$lib/paraglide/messages';
+import { s } from '$lib/strings';
 import type { PageLoad } from './$types';
 
 export const load: PageLoad = () => ({
-	topbarTitle: m.createArticle(),
+	topbarTitle: s.createArticle,
 	hideNavbar: true,
 });

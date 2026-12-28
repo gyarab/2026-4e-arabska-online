@@ -21,7 +21,6 @@
 	"not_assigned": "Not assigned",
 	"hi": "Hi",
 	"hello": "Hello",
-	"createArticle": "Create Article",
 	"private": "Private",
 	"school": "School",
 	"public": "Public",
@@ -35,5 +34,11 @@
 	"style": "Style",
 	"paragraph": "Paragraph",
 	"heading": "Heading",
-	"title": "Title"
+	"title": "Title",
+	"no_published_articles": "No published articles",
+	"article": "Article",
+	"save": "Save",
+	"create": "Create",
+	"edit": "Edit",
+	"delete": "Delete"
 }

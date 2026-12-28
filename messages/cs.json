@@ -21,7 +21,6 @@
 	"not_assigned": "Nepřiřazeno",
 	"hi": "Ahoj",
 	"hello": "Dobrý den",
-	"createArticle": "Vytvořit článek",
 	"private": "Soukromé",
 	"school": "Škola",
 	"public": "Veřejné",
@@ -34,5 +33,12 @@
 	"formatting": "Formátování",
 	"style": "Styl",
 	"paragraph": "Odstavec",
-	"heading": "Nadpis"
+	"heading": "Nadpis",
+	"title": "Název",
+	"no_published_articles": "Žádné publikované články",
+	"article": "Článek",
+	"save": "Uložit",
+	"create": "Vytvořit",
+	"edit": "Upravit",
+	"delete": "Smazat"
 }
