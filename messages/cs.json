@@ -40,5 +40,6 @@
 	"save": "Uložit",
 	"create": "Vytvořit",
 	"edit": "Upravit",
-	"delete": "Smazat"
+	"delete": "Smazat",
+	"publish": "Publikovat"
 }

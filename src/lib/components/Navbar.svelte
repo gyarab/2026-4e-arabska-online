@@ -40,7 +40,7 @@
 	></button>
 {/if}
 
-<aside
+<nav
 	class="navbar overflow-y-auto transition-transform duration-350 ease-out
 		{openNav ? '' : 'max-md:-translate-x-80'}
 		{page.data.hideNavbar ? '-translate-x-80' : 'flex flex-col'}"
@@ -125,4 +125,4 @@
 			</p>
 		</a>
 	</div>
-</aside>
+</nav>

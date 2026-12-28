@@ -40,5 +40,6 @@
 	"save": "Save",
 	"create": "Create",
 	"edit": "Edit",
-	"delete": "Delete"
+	"delete": "Delete",
+	"publish": "Publish"
 }

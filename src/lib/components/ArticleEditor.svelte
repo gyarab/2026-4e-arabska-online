@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { m } from '$lib/paraglide/messages';
 	import type { NewsArticle, NewsRevision } from '$lib/server/db/news.schema';
+	import { s } from '$lib/strings';
 	import { Editor } from '@tiptap/core';
 	import StarterKit from '@tiptap/starter-kit';
 	import { onMount } from 'svelte';
@@ -154,35 +155,36 @@
 	</div>
 
 	<div
-		class="flex min-w-64 shrink-0 flex-col gap-2 rounded-lg border border-slate-400 bg-white p-2 transition-all lg:min-w-80 dark:bg-gray-800/80"
+		class="flex min-w-64 shrink-0 flex-col rounded-lg border border-slate-400 bg-white p-2 transition-all *:gap-2 dark:bg-gray-800/80"
 		in:slide|global={{ axis: 'x' }}
 	>
-		<div class="grid gap-2 sm:max-md:grid-cols-2">
+		<div class="grid sm:max-md:grid-cols-2">
 			<label
-				class="flex cursor-text flex-row gap-2 rounded-lg border border-gray-400/60 p-1.5"
+				class="flex cursor-text flex-row gap-2 rounded-lg border border-gray-400/60 p-2"
 			>
 				<HoverIcon emoji="links" size="" />
 				<em>Slug</em>
+				<div class="grow"></div>
 				<input
 					type="text"
 					name="slug"
 					bind:value={slug}
 					placeholder="test-noviny-{slugDate}"
 					maxlength="40"
-					class="autofill text-center font-mono"
+					class="autofill rounded text-end font-mono outline-none"
 					required
 				/>
 			</label>
 
 			<label
-				class="flex cursor-pointer items-center justify-between rounded-lg border border-gray-400/60 p-1"
+				class="flex cursor-pointer items-center justify-between rounded-lg border border-gray-400/60 p-1.5"
 			>
 				<span>
 					<HoverIcon emoji="share-2" />
 					<em>Visibility</em>
 				</span>
 
-				<select name="visibility" class="font-mono">
+				<select name="visibility" class="font-mono" value={revision?.visibility}>
 					<option value="private">{m.private()}</option>
 					<option value="school">{m.school()}</option>
 					<option value="public">{m.public()}</option>
@@ -190,13 +192,22 @@
 			</label>
 		</div>
 
-		<button
-			type="submit"
-			class="mt-auto cursor-pointer rounded-lg bg-blue-200 p-2 dark:bg-blue-900"
-		>
-			{m.save()}
-			{m.article().toLowerCase()}
-		</button>
+		<hr class="my-2 mt-auto opacity-40" />
+		<div class="grid grid-cols-2">
+			<button
+				type="submit"
+				class="cursor-pointer rounded-lg bg-blue-200 p-2 dark:bg-blue-900"
+			>
+				{s.saveArticle}
+			</button>
+
+			<button
+				type="submit"
+				class="cursor-pointer rounded-lg bg-blue-200 p-2 dark:bg-blue-900"
+			>
+				{s.publishArticle}
+			</button>
+		</div>
 	</div>
 </form>
 
