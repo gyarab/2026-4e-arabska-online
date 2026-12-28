@@ -58,7 +58,7 @@
 			<h2 class="text-xl font-semibold">Other information</h2>
 		</header>
 
-		<hr class="my-4 opacity-60" />
+		<hr />
 
 		<div class="tracking-wider">
 			<p class="group opacity-80">

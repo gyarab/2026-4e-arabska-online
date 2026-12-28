@@ -31,3 +31,22 @@ export function toggleTheme() {
 		await tick();
 	});
 }
+
+export async function handleShare(shareData: ShareData2): Promise<boolean> {
+	if (navigator.share && navigator.canShare?.(shareData))
+		try {
+			await navigator.share(shareData);
+			return false;
+		} catch (e) {
+			console.debug(e);
+			if (e instanceof Error && e.name === 'AbortError') return false;
+		}
+
+	try {
+		await navigator.clipboard.writeText(shareData.text);
+		return true;
+	} catch (e) {
+		console.error('Failed to copy link:', e);
+		return false;
+	}
+}

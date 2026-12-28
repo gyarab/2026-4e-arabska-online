@@ -22,6 +22,12 @@
 	--navbar-width-3: calc(var(--navbar-width) + 2rem);
 }
 
+@layer base {
+	hr {
+		@apply my-2 opacity-40;
+	}
+}
+
 select,
 ::picker(select) {
 	appearance: base-select;

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { dev } from '$app/env';
 	import HoverIcon from '$lib/components/HoverIcon.svelte';
+	import { fly } from 'svelte/transition';
 
 	const deployTime = new Date(__BUILD_TIME__).toLocaleString().replaceAll('. ', '.');
 </script>
@@ -16,17 +17,17 @@
 	</h2>
 	<hr class="my-4 opacity-20" />
 
-	<div class="profile-card p-4 text-lg">
-		<div class="flex min-h-8 flex-col justify-between xs:flex-row">
+	<div class="profile-card space-y-2 p-4 text-lg" in:fly|global={{ y: 100 }}>
+		<div class="flex justify-between max-xs:flex-col">
 			<p>Deployed at:</p>
 			<p class="flex justify-end">{deployTime}</p>
 		</div>
-		<div class="flex min-h-8 flex-col justify-between xs:flex-row">
-			<p>
+		<div class="flex justify-between max-xs:flex-col">
+			<p class="group">
 				<HoverIcon emoji="github" />
-				&nbsp; Github:
+				Github:
 			</p>
-			<p class="flex justify-end">
+			<p class="flex justify-end hover:underline">
 				<a target="_blank" href="https://github.com/gyarab/2026-4e-arabska-online">
 					2026-4e-arabska-online
 				</a>

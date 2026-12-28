@@ -16,6 +16,7 @@ declare global {
 		// interface Platform {}
 	}
 	const __BUILD_TIME__: string;
+	type ShareData2 = Omit<ShareData, 'text'> & Required<Pick<ShareData, 'text'>>;
 }
 
 export {};

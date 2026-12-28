@@ -17,10 +17,9 @@
 {#if data.isEditor || data.isAdmin}
 	<div class="news my-2 flex flex-col items-end justify-between">
 		<div class="flex w-full flex-row items-center gap-1">
-			<h2 class="text-lg">Editor</h2>
+			<h2 class="text-lg">For editors</h2>
 
 			<div class="grow"></div>
-
 			<a
 				href={resolve('/(app)/news/create')}
 				class="all-center gap-1 rounded-lg border px-2 py-1"
@@ -31,16 +30,15 @@
 		</div>
 	</div>
 
-	<hr class="my-4 opacity-50"/>
-
-	<div class="*:my-4 all-center">
+	<div class="my-4 grid gap-4 lg:grid-cols-2">
 		{#each data.editorArticles as article (article.slug)}
 			<EditorArticleCard {article} />
 		{/each}
 	</div>
+	<hr class="my-6" />
 {/if}
 
-<div class="news all-center my-4">
+<div class="news all-center my-4 pb-4">
 	{#each data.articles as article (article.slug)}
 		<ArticleCard {article} isEditor={data.isEditor} />
 	{:else}

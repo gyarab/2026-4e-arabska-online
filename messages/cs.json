@@ -41,5 +41,6 @@
 	"create": "Vytvořit",
 	"edit": "Upravit",
 	"delete": "Smazat",
-	"publish": "Publikovat"
+	"publish": "Publikovat",
+	"copied": "Zkopírováno"
 }

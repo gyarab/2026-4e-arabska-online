@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { m } from '$lib/paraglide/messages';
 	import type { NewsArticle, NewsRevision } from '$lib/server/db/news.schema';
-	import { s } from '$lib/strings';
 	import { Editor } from '@tiptap/core';
 	import StarterKit from '@tiptap/starter-kit';
 	import { onMount } from 'svelte';
@@ -99,9 +98,10 @@
 </script>
 
 <form method="POST" action="?/save" class="flex flex-col gap-4 pb-6 md:flex-row">
-	<div class="w-full rounded-lg border border-slate-400 bg-white dark:bg-gray-800/80">
-		<div
-			class="flex flex-wrap items-center gap-1 rounded-t-lg border-b border-slate-400 bg-slate-50 p-2 text-slate-700 dark:bg-neutral-800 dark:text-slate-200"
+	<div class="w-full rounded-lg border border-slate-400 bg-gray-50 dark:bg-gray-800/80">
+		<menu
+			class="flex flex-wrap items-center gap-1 rounded-t-lg border-b border-slate-400 bg-neutral-100 p-2
+				text-slate-700 dark:bg-neutral-800 dark:text-slate-200"
 			role="group"
 			aria-label={m.formatting()}
 		>
@@ -135,19 +135,19 @@
 					<i class="ri-{icon}"></i>
 				</button>
 			{/each}
-		</div>
+		</menu>
 
 		<div class="paper mx-auto flex shrink-0 grow basis-auto flex-col">
 			<textarea
 				name="title"
 				aria-label={m.title()}
 				value={revision?.title ?? ''}
-				maxlength="150"
+				maxlength="120"
 				required
 				placeholder={m.title()}
 				class="block w-full resize-none border-0 border-b-gray-400 py-4 outline-none"></textarea>
 
-			<hr />
+			<hr class="mt-0" />
 
 			<input type="hidden" name="content" value={content} />
 			<div class="editor p-2" bind:this={element}></div>
@@ -155,7 +155,7 @@
 	</div>
 
 	<div
-		class="flex min-w-64 shrink-0 flex-col rounded-lg border border-slate-400 bg-white p-2 transition-all *:gap-2 dark:bg-gray-800/80"
+		class="flex min-w-64 shrink-0 flex-col rounded-lg border border-slate-400 bg-gray-50 p-2 transition-all *:gap-2 dark:bg-gray-800/80"
 		in:slide|global={{ axis: 'x' }}
 	>
 		<div class="grid sm:max-md:grid-cols-2">
@@ -192,20 +192,24 @@
 			</label>
 		</div>
 
-		<hr class="my-2 mt-auto opacity-40" />
+		<div class="grow"></div>
+		<hr class="my-2" />
 		<div class="grid grid-cols-2">
 			<button
 				type="submit"
 				class="cursor-pointer rounded-lg bg-blue-200 p-2 dark:bg-blue-900"
 			>
-				{s.saveArticle}
+				<HoverIcon emoji="git-repository-commits" size="" />
+				{m.save()}
 			</button>
 
 			<button
 				type="submit"
+				formaction="?/publish"
 				class="cursor-pointer rounded-lg bg-blue-200 p-2 dark:bg-blue-900"
 			>
-				{s.publishArticle}
+				<HoverIcon emoji="upload-cloud-2" size="" />
+				{m.publish()}
 			</button>
 		</div>
 	</div>
