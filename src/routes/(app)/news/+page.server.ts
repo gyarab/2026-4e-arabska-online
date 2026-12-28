@@ -1,5 +1,4 @@
 import { isEditor } from '$lib/access';
-import { m } from '$lib/paraglide/messages';
 import { db } from '$lib/server/db';
 import {
 	news_article,
@@ -33,9 +32,23 @@ export const load: PageServerLoad = async ({ locals, parent }) => {
 		)
 		.orderBy(desc(news_revision.publishedAt));
 
+	const canEdit: boolean = isEditor(locals.user?.email ?? '');
+
+	const editorArticles = await db
+		.select({
+			slug: news_article.slug,
+			title: news_revision.title,
+			excerpt: news_revision.excerpt,
+			summary: news_revision.summary,
+			publishedAt: news_revision.publishedAt,
+		})
+		.from(news_article)
+		.leftJoin(news_revision, eq(news_article.id, news_revision.articleId))
+		.orderBy(desc(news_revision.updatedAt));
+
 	return {
 		articles,
-		topbarTitle: m.prestigious_student(),
-		isEditor: isEditor(locals.user?.email ?? ''),
+		isEditor: canEdit,
+		editorArticles,
 	};
 };

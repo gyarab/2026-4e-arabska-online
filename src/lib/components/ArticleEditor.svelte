@@ -1,10 +1,6 @@
 <script lang="ts">
 	import { m } from '$lib/paraglide/messages';
-	import type {
-		NewsArticle,
-		NewsRevision,
-		NewsVisibility,
-	} from '$lib/server/db/news.schema';
+	import type { NewsArticle, NewsRevision } from '$lib/server/db/news.schema';
 	import { Editor } from '@tiptap/core';
 	import StarterKit from '@tiptap/starter-kit';
 	import { onMount } from 'svelte';
@@ -19,13 +15,14 @@
 		revision: NewsRevision | null;
 	} = $props();
 
-	let visibility = $state<NewsVisibility>('private');
 	let slug = $derived(article?.slug ?? '');
+	const slugDate = new Date()
+		.toLocaleDateString('en-CA', { year: '2-digit', month: '2-digit' })
+		.replace('-', '');
 
 	let element = $state<HTMLDivElement>();
 	let editor = $state.raw<Editor>();
 	let content = $derived(revision?.content ?? '<p>Hello world!</p>');
-	let title: HTMLTextAreaElement;
 
 	const levels = [2, 3] as const;
 	let level = $state(0);
@@ -80,7 +77,7 @@
 			extensions: [
 				StarterKit.configure({
 					trailingNode: false,
-					link: { openOnClick: false, defaultProtocol: 'https', isAllowedUri: validLink },
+					link: { openOnClick: true, defaultProtocol: 'https', isAllowedUri: validLink },
 				}),
 			],
 			editorProps: {
@@ -100,9 +97,7 @@
 	});
 </script>
 
-<input type="hidden" name="content" value={content} />
-
-<form method="POST" action="?/save" class="flex flex-col gap-4 max-md:pb-8 md:flex-row">
+<form method="POST" action="?/save" class="flex flex-col gap-4 pb-6 md:flex-row">
 	<div class="w-full rounded-lg border border-slate-400 bg-white dark:bg-gray-800/80">
 		<div
 			class="flex flex-wrap items-center gap-1 rounded-t-lg border-b border-slate-400 bg-slate-50 p-2 text-slate-700 dark:bg-neutral-800 dark:text-slate-200"
@@ -143,8 +138,8 @@
 
 		<div class="paper mx-auto flex shrink-0 grow basis-auto flex-col">
 			<textarea
-				bind:this={title}
-				aria-label={m.news()}
+				name="title"
+				aria-label={m.title()}
 				value={revision?.title ?? ''}
 				maxlength="150"
 				required
@@ -153,6 +148,7 @@
 
 			<hr />
 
+			<input type="hidden" name="content" value={content} />
 			<div class="editor p-2" bind:this={element}></div>
 		</div>
 	</div>
@@ -161,42 +157,53 @@
 		class="flex min-w-64 shrink-0 flex-col gap-2 rounded-lg border border-slate-400 bg-white p-2 transition-all lg:min-w-80 dark:bg-gray-800/80"
 		in:slide|global={{ axis: 'x' }}
 	>
-		<label
-			class="grid cursor-text grid-cols-4 rounded-lg border border-gray-400/60 p-1.5"
-		>
-			<em>Slug</em>
-			<input
-				type="text"
-				name="slug"
-				bind:value={slug}
-				placeholder="test-noviny-2612"
-				class="col-span-3"
-				maxlength="40"
-				required
-			/>
-		</label>
+		<div class="grid gap-2 sm:max-md:grid-cols-2">
+			<label
+				class="flex cursor-text flex-row gap-2 rounded-lg border border-gray-400/60 p-1.5"
+			>
+				<HoverIcon emoji="links" size="" />
+				<em>Slug</em>
+				<input
+					type="text"
+					name="slug"
+					bind:value={slug}
+					placeholder="test-noviny-{slugDate}"
+					maxlength="40"
+					class="autofill text-center font-mono"
+					required
+				/>
+			</label>
 
-		<label
-			class="flex cursor-pointer items-center justify-between rounded-lg border border-gray-400/60 p-1"
-		>
-			<span>
-				<HoverIcon emoji="share-2" />
-				<em>Visibility</em>
-			</span>
+			<label
+				class="flex cursor-pointer items-center justify-between rounded-lg border border-gray-400/60 p-1"
+			>
+				<span>
+					<HoverIcon emoji="share-2" />
+					<em>Visibility</em>
+				</span>
 
-			<select name="visibility" bind:value={visibility}>
-				<option value="private">{m.private()}</option>
-				<option value="school">{m.school()}</option>
-				<option value="public">{m.public()}</option>
-			</select>
-		</label>
+				<select name="visibility" class="font-mono">
+					<option value="private">{m.private()}</option>
+					<option value="school">{m.school()}</option>
+					<option value="public">{m.public()}</option>
+				</select>
+			</label>
+		</div>
+
+		<button
+			type="submit"
+			class="mt-auto cursor-pointer rounded-lg bg-blue-200 p-2 dark:bg-blue-900"
+		>
+			{m.save()}
+			{m.article().toLowerCase()}
+		</button>
 	</div>
 </form>
 
 <style>
 	.paper {
 		width: min(100% - 12cqw, 50rem);
-		padding-block: clamp(2rem, 5cqw, 3rem);
+		padding-block: clamp(1rem, 5cqw, 3rem);
 	}
 	.paper textarea {
 		field-sizing: content;
