@@ -22,7 +22,7 @@ const handleSecurity: Handle = async ({ event, resolve }) => {
 	for (const [header, value] of Object.entries(securityHeaders))
 		response.headers.set(header, value);
 
-	response.headers.set('Strict-Transport-Security', 'max-age=15768000');
+	response.headers.set('Strict-Transport-Security', 'max-age=31536000');
 
 	return response;
 };
@@ -46,10 +46,10 @@ const handlePortal: Handle = async ({ event, resolve }) => {
 	try {
 		const clientAddress = event.getClientAddress();
 		if (clientAddress) event.request.headers.set('x-ao-client-ip', clientAddress);
-	} catch (error) {
-		if (error instanceof Error && error.message === 'Could not determine clientAddress')
-			console.warn(error.message, 'continuing without ip track');
-		else throw error;
+	} catch (err) {
+		if (err instanceof Error && err.message === 'Could not determine clientAddress')
+			console.warn(err.message, 'continuing without ip track');
+		else throw err;
 	}
 
 	const auth = await getAuth();

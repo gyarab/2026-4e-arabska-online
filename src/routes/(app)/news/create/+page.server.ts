@@ -45,9 +45,9 @@ export const actions: Actions = {
 
 				return article.slug;
 			});
-		} catch (e) {
-			console.debug(e);
-			if (e! instanceof Error) throw e;
+		} catch (err) {
+			console.debug(err);
+			if (err! instanceof Error) throw err;
 			// if (e instanceof Error && e.cause === '23505') throw e;
 		}
 

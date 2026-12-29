@@ -29,29 +29,29 @@ export function getAuthOrigin(url: URL) {
 	return env.BETTER_AUTH_URL ? env.BETTER_AUTH_URL : url.origin;
 }
 
-const authByOrigin = new Map<string, ReturnType<typeof createAuth>>();
+let authPromise: ReturnType<typeof createAuth> | null = null;
 
 export async function getAuth() {
 	const settings = getGoogleSettings();
 	if (!settings) return null;
 
-	const baseURL = getAuthOrigin(getRequestEvent().url) ?? settings.baseURL;
-	const cachedAuth = authByOrigin.get(baseURL);
-	if (cachedAuth) return cachedAuth;
-	console.debug('no cachedAuth');
+	if (!authPromise)
+		try {
+			const baseURL = getAuthOrigin(getRequestEvent().url) ?? settings.baseURL;
+			console.debug('no cachedAuth');
 
-	const pending = Promise.allSettled(authByOrigin.values()).then(() => {
-		return createAuth(db, {
-			...settings,
-			baseURL,
-			plugins: [sveltekitCookies(getRequestEvent)],
-			migrate: false,
-		});
-	});
+			authPromise = createAuth(db, {
+				...settings,
+				baseURL,
+				plugins: [sveltekitCookies(getRequestEvent)],
+				migrate: false,
+			});
+		} catch (err) {
+			authPromise = null;
+			throw err;
+		}
 
-	authByOrigin.set(baseURL, pending);
-
-	return pending;
+	return authPromise;
 }
 
 export async function getUser(
