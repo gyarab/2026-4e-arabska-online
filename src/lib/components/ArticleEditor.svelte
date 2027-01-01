@@ -1,9 +1,10 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import { m } from '$lib/paraglide/messages';
 	import type { NewsArticle, NewsRevision } from '$lib/server/db/news.schema';
 	import { Editor } from '@tiptap/core';
 	import StarterKit from '@tiptap/starter-kit';
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { slide } from 'svelte/transition';
 	import HoverIcon from './HoverIcon.svelte';
 
@@ -89,12 +90,19 @@
 			onTransaction: ({ editor }) => refresh(editor),
 			onUpdate: ({ editor }) => {
 				content = editor.isEmpty ? '' : editor.getHTML();
+				unsavedChanges = editor.can().undo();
 			},
 		});
 		editor = instance;
 		refresh(instance);
 		return () => instance.destroy();
 	});
+
+	let visibility = $state(untrack(() => revision?.visibility ?? 'private'));
+	const noPublish = $derived(
+		page.route.id !== '/(app)/news/[slug]/edit' || visibility === 'private',
+	);
+	let unsavedChanges = $state(false);
 </script>
 
 <form method="POST" action="?/save" class="flex flex-col gap-4 pb-6 md:flex-row">
@@ -107,7 +115,7 @@
 		>
 			<select
 				name="heading-style"
-				class="mx-1 min-w-24 rounded-md bg-transparent p-1 text-sm font-medium"
+				class="mx-1 min-w-24 cursor-pointer rounded-md bg-transparent p-1 text-sm font-medium"
 				aria-label={m.style()}
 				value={level}
 				onchange={(e) => {
@@ -126,7 +134,8 @@
 			{#each tools as [icon, label, run, pressed, disabled] (icon)}
 				<button
 					type="button"
-					class="size-8 cursor-pointer rounded-md hover:bg-slate-400/20 disabled:opacity-40 aria-pressed:bg-(--accent-surface)"
+					class="size-8 cursor-pointer rounded-md hover:bg-slate-400/20
+						disabled:opacity-40 aria-pressed:bg-(--accent-surface)"
 					title={label}
 					aria-pressed={pressed}
 					{disabled}
@@ -137,14 +146,15 @@
 			{/each}
 		</menu>
 
-		<div class="paper mx-auto flex shrink-0 grow basis-auto flex-col">
+		<div class="paper mx-auto flex shrink-0 grow flex-col">
 			<textarea
 				name="title"
 				aria-label={m.title()}
 				value={revision?.title ?? ''}
+				placeholder={m.title()}
+				oninput={() => (unsavedChanges = true)}
 				maxlength="120"
 				required
-				placeholder={m.title()}
 				class="block w-full resize-none border-0 border-b-gray-400 py-4 outline-none"></textarea>
 
 			<hr class="mt-0" />
@@ -155,7 +165,8 @@
 	</div>
 
 	<div
-		class="flex min-w-64 shrink-0 flex-col rounded-lg border border-slate-400 bg-gray-50 p-2 transition-all *:gap-2 dark:bg-gray-800/80"
+		class="flex min-w-64 shrink-0 flex-col rounded-lg border border-slate-400
+			bg-gray-50 p-2 transition-all *:gap-2 dark:bg-gray-800/80"
 		in:slide|global={{ axis: 'x' }}
 	>
 		<div class="grid sm:max-md:grid-cols-2">
@@ -170,8 +181,10 @@
 					name="slug"
 					bind:value={slug}
 					placeholder="test-noviny-{slugDate}"
+					oninput={() => (unsavedChanges = true)}
 					maxlength="40"
-					class="autofill rounded text-end font-mono outline-none"
+					class="rounded text-end font-mono outline-none"
+					autocomplete="off"
 					required
 				/>
 			</label>
@@ -184,7 +197,12 @@
 					<em>Visibility</em>
 				</span>
 
-				<select name="visibility" class="font-mono" value={revision?.visibility}>
+				<select
+					name="visibility"
+					class="font-mono"
+					bind:value={visibility}
+					onchange={() => (unsavedChanges = true)}
+				>
 					<option value="private">{m.private()}</option>
 					<option value="school">{m.school()}</option>
 					<option value="public">{m.public()}</option>
@@ -195,10 +213,7 @@
 		<div class="grow"></div>
 		<hr class="my-2" />
 		<div class="grid grid-cols-2">
-			<button
-				type="submit"
-				class="cursor-pointer rounded-lg bg-blue-200 p-2 dark:bg-blue-900"
-			>
+			<button type="submit" class="btn-blue cursor-pointer rounded-lg">
 				<HoverIcon emoji="git-repository-commits" size="" />
 				{m.save()}
 			</button>
@@ -206,7 +221,9 @@
 			<button
 				type="submit"
 				formaction="?/publish"
-				class="cursor-pointer rounded-lg bg-blue-200 p-2 dark:bg-blue-900"
+				disabled={noPublish || unsavedChanges}
+				aria-label="Save to publish"
+				class="btn-blue rounded-lg enabled:cursor-pointer disabled:opacity-50 disabled:blur-3xs"
 			>
 				<HoverIcon emoji="upload-cloud-2" size="" />
 				{m.publish()}

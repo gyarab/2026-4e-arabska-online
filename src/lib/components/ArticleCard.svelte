@@ -21,7 +21,7 @@
 		<button class="btn-primary rounded transition-colors">
 			{m.read_more()}
 		</button>
-		
+
 		<button class="btn-secondary rounded transition-colors">
 			{m.share()}
 			<HoverIcon emoji="share-2" size="text-lg" />
@@ -30,7 +30,10 @@
 		{#if isEditor}
 			<div class="grow"></div>
 			// TODO set href
-			<a href={resolve(`news`)} class="btn group px-2">
+			<a
+				href={resolve('/(app)/news/[slug]/edit', { slug: article.slug })}
+				class="btn group px-2"
+			>
 				<HoverIcon emoji="edit" />
 			</a>
 		{/if}

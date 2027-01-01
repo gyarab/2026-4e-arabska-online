@@ -3,6 +3,6 @@ import type { PageLoad } from './$types';
 
 export const load: PageLoad = ({ data }) => ({
 	...data,
-	topbarTitle: s.createArticle,
+	topbarTitle: s.editArticle,
 	hideNavbar: true,
 });

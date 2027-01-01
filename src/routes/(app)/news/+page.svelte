@@ -31,7 +31,7 @@
 	</div>
 
 	<div class="my-4 grid gap-4 lg:grid-cols-2">
-		{#each data.editorArticles as article (article.slug)}
+		{#each data.editorArticles as article (article.revisionId)}
 			<EditorArticleCard {article} />
 		{/each}
 	</div>
