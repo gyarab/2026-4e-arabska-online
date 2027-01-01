@@ -120,6 +120,9 @@ html {
 .dark .btn-secondary {
 	@apply bg-gray-600/90 hover:bg-gray-600;
 }
+.btn-blue {
+	@apply bg-blue-200 p-2 dark:bg-blue-900;
+}
 
 .avatar {
 	@apply inline-flex size-8 shrink-0 items-center justify-center rounded-[50%] text-sm font-bold;

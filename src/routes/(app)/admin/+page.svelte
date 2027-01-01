@@ -2,8 +2,11 @@
 	import { dev } from '$app/env';
 	import HoverIcon from '$lib/components/HoverIcon.svelte';
 	import { fly } from 'svelte/transition';
+	import type { PageProps } from './$types';
 
 	const deployTime = new Date(__BUILD_TIME__).toLocaleString().replaceAll('. ', '.');
+
+	let { data }: PageProps = $props();
 </script>
 
 <svelte:head>
@@ -22,6 +25,9 @@
 			<p>Deployed at:</p>
 			<p class="flex justify-end">{deployTime}</p>
 		</div>
+
+		<hr />
+
 		<div class="flex justify-between max-xs:flex-col">
 			<p class="group">
 				<HoverIcon emoji="github" />
@@ -32,6 +38,15 @@
 					2026-4e-arabska-online
 				</a>
 			</p>
+		</div>
+
+		<hr />
+
+		<div class="text-end">
+			<p class="text-start">Server ram:</p>
+			{#each Object.entries(data.memory) as [label, value] (label)}
+				<p>{label}: {value} {data.memoryUnit}</p>
+			{/each}
 		</div>
 	</div>
 </div>
